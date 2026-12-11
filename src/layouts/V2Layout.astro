@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, absoluteImage, canonicalUrl as toCanonical, fullTitle } from '@/utils/seo';
 import { type SchemaNode, jsonLdScript, pageGraph } from '@/utils/schema';
+import NewsletterSignup from '@/components/NewsletterSignup.astro';
 
 // public/ files keep their names, and nginx (and so Cloudflare) caches .js as
 // immutable for a year. The script URL carries a hash of its contents, so an
@@ -465,6 +466,7 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
               A research-first firm building custom data, models and evaluation for problems an API cannot
               solve.
             </p>
+            <NewsletterSignup />
           </div>
           <div class="v2-foot-col">
             <span class="v2-foot-h">Site</span>
