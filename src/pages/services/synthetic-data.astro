@@ -22,9 +22,9 @@ import { getCollection } from 'astro:content';
 import V2Layout from '@/layouts/V2Layout.astro';
 import { serviceNodes } from '@/utils/schema';
 
-const OSS_URL = '/open-source/simula';
+const OSS_URL = '/open-source/simula/';
 const GITHUB_URL = 'https://github.com/Mercity-AI/Simula';
-const LOG_URL = '/research/building-simula-our-synthetic-data-generation-library';
+const LOG_URL = '/research/building-simula-our-synthetic-data-generation-library/';
 const HF_DATASETS_URL = 'https://huggingface.co/datasets?author=Mercity';
 // Public dataset repos under huggingface.co/Mercity, typed in by hand
 // as on the home page ("test" left out). Update both places together.
@@ -763,7 +763,7 @@ const description =
   'Large-scale synthetic data for model training and evaluation, engineered around your domain, verified sample by sample, and yours to keep.';
 
 const schema = serviceNodes({
-  path: '/services/synthetic-data',
+  path: '/services/synthetic-data/',
   name: 'Synthetic data generation',
   description,
   serviceType: 'Synthetic data generation for model training and evaluation',
@@ -788,7 +788,7 @@ const schema = serviceNodes({
 <V2Layout
   title="Synthetic data generation"
   description={description}
-  path="/services/synthetic-data"
+  path="/services/synthetic-data/"
   schema={schema}
   image="/simula-og.jpg"
 >
@@ -816,7 +816,7 @@ const schema = serviceNodes({
             with fewer retraining cycles.
           </p>
           <div class="sh-actions sh-in d2">
-            <a class="btn-l" href="/contact">
+            <a class="btn-l" href="/contact/">
               <span class="btn-l-fill"></span>
               <span class="btn-l-label">Scope your dataset</span>
               <span class="btn-l-label" aria-hidden="true">→</span>
@@ -1314,7 +1314,7 @@ const schema = serviceNodes({
             </div>
           ))
         }
-        <a class="strip-cell strip-link rv" data-rv style="--rv-delay:240ms" href="/contact">
+        <a class="strip-cell strip-link rv" data-rv style="--rv-delay:240ms" href="/contact/">
           <span class="strip-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" set:html={ICON.chat} />
           </span>
@@ -1362,7 +1362,7 @@ const schema = serviceNodes({
           a proposal for the first sample.
         </p>
         <div class="sh-actions">
-          <a class="btn-l" href="/contact">
+          <a class="btn-l" href="/contact/">
             <span class="btn-l-fill"></span>
             <span class="btn-l-label">Scope your dataset</span>
             <span class="btn-l-label" aria-hidden="true">→</span>

@@ -47,8 +47,8 @@
 import V2Layout from '@/layouts/V2Layout.astro';
 import { serviceNodes } from '@/utils/schema';
 
-const LCM_URL = '/research/lcm-lora-distillation-training-fast-diffusion-models';
-const LACO_URL = '/research/laco-layer-pruning-for-qwen3-8b-our-research-log';
+const LCM_URL = '/research/lcm-lora-distillation-training-fast-diffusion-models/';
+const LACO_URL = '/research/laco-layer-pruning-for-qwen3-8b-our-research-log/';
 const HF_URL = 'https://huggingface.co/Mercity';
 // Public model repos under huggingface.co/Mercity, typed in by hand as
 // on the home page. Update both places together.
@@ -312,7 +312,7 @@ const description =
   'Distillation, pruning and quantization for models that are too slow, too large or too expensive to run. Delivered with before-and-after benchmarks on your own tasks.';
 
 const schema = serviceNodes({
-  path: '/services/model-optimization',
+  path: '/services/model-optimization/',
   name: 'Model optimization',
   description,
   serviceType: 'Model optimization: distillation, pruning and quantization',
@@ -337,7 +337,7 @@ const schema = serviceNodes({
 <V2Layout
   title="Model optimization"
   description={description}
-  path="/services/model-optimization"
+  path="/services/model-optimization/"
   schema={schema}
 >
   <!-- ═══ HERO: the pinned scroll, on green strata ═══════════════ -->
@@ -360,7 +360,7 @@ const schema = serviceNodes({
               We optimize models to deliver the performance your applications need, with less compute, lower latency, and reduced inference costs. <br />From quantization and fine-tuning to inference optimization and model compression, every improvement is engineered around your workloads and validated against your quality benchmarks.
             </p>
             <div class="sh-actions sh-in d2">
-              <a class="wipe" href="/contact">
+              <a class="wipe" href="/contact/">
                 <span class="wipe-fill"></span>
                 <span class="wipe-label">Get a baseline</span>
                 <span class="wipe-label" aria-hidden="true">→</span>
@@ -511,7 +511,7 @@ const schema = serviceNodes({
 
       <div class="pipe-ask rv" data-rv>
         <p><span>Every engagement starts by profiling your model for bottlenecks.</span> <span>It ends with an optimized model, shipped on your hardware.</span></p>
-        <a class="wipe" href="/contact">
+        <a class="wipe" href="/contact/">
           <span class="wipe-fill"></span>
           <span class="wipe-label">Start with a baseline</span>
           <span class="wipe-label" aria-hidden="true">→</span>
@@ -823,7 +823,7 @@ const schema = serviceNodes({
       <div class="split-head">
         <h2 class="h2 rv" data-rv style="--rv-delay:80ms">If this is your situation, we should talk.</h2>
         <div class="head-ask rv" data-rv style="--rv-delay:160ms">
-          <a class="wipe" href="/contact">
+          <a class="wipe" href="/contact/">
             <span class="wipe-fill"></span>
             <span class="wipe-label">Tell us your situation</span>
             <span class="wipe-label" aria-hidden="true">→</span>
@@ -884,7 +884,7 @@ const schema = serviceNodes({
         <h2>Send us the model and the number it has to hit.</h2>
         <p>You get a measured baseline and a plan back.</p>
         <div class="sh-actions">
-          <a class="wipe" href="/contact">
+          <a class="wipe" href="/contact/">
             <span class="wipe-fill"></span>
             <span class="wipe-label">Get a baseline</span>
             <span class="wipe-label" aria-hidden="true">→</span>

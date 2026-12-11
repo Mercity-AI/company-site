@@ -64,9 +64,9 @@ const ORG_KNOWS_ABOUT = [
    Service nodes live on the service pages; the Organization lists them by
    @id with name and URL, so the catalogue reads on its own anywhere. */
 const ORG_SERVICES = [
-  { name: 'Synthetic data generation', path: '/services/synthetic-data' },
-  { name: 'LLM guardrails and security', path: '/services/llm-guardrails' },
-  { name: 'Model optimization', path: '/services/model-optimization' },
+  { name: 'Synthetic data generation', path: '/services/synthetic-data/' },
+  { name: 'LLM guardrails and security', path: '/services/llm-guardrails/' },
+  { name: 'Model optimization', path: '/services/model-optimization/' },
 ];
 export const serviceId = (path: string) => `${canonicalUrl(path)}#service`;
 
@@ -119,7 +119,7 @@ export function organizationNode(): SchemaNode {
       '@type': 'ContactPoint',
       contactType: 'sales',
       email: CONTACT_EMAIL,
-      url: canonicalUrl('/contact'),
+      url: canonicalUrl('/contact/'),
       availableLanguage: ['en'],
     },
     address: { '@type': 'PostalAddress', addressCountry: 'IN' },

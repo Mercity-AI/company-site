@@ -29,7 +29,7 @@ export const papers: Paper[] = [
     venue: 'arXiv · cs.AI',
     href: 'https://arxiv.org/abs/2611.12935',
     code: 'https://github.com/Mercity-AI/SAE-Guardrails',
-    log: '/research/online-topic-guardrails-with-saes',
+    log: '/research/online-topic-guardrails-with-saes/',
     graphic: 'chat-monitor',
   },
 ];

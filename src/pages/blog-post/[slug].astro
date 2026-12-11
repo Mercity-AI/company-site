@@ -38,7 +38,7 @@ const schema = articleNodes({
   entry: post,
   path: articlePath,
   type: 'BlogPosting',
-  section: { name: 'Blog', path: '/blog' },
+  section: { name: 'Blog', path: '/blog/' },
 });
 ---
 
@@ -54,7 +54,7 @@ const schema = articleNodes({
   tags={post.data.tags}
   schema={schema}
 >
-  <Article entry={post} backHref="/blog" section="Blog" more={more}>
+  <Article entry={post} backHref="/blog/" section="Blog" more={more}>
     <Content />
   </Article>
 </V2Layout>

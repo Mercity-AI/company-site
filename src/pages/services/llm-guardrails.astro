@@ -28,8 +28,8 @@ import { serviceNodes } from '@/utils/schema';
 import PaperCard from '@/components/v2/PaperCard.astro';
 
 const SOFT_PROMPT_URL = 'https://mercity.notion.site/Weight-Free-Policy-Compliance-via-Soft-Prompt-DPO-391bc705ab7380588fa5e708d907bc9b';
-const SAE_URL = '/research/building-llm-guardrails-with-saes';
-const EVALS_URL = '/blog-post/how-to-build-custom-ai-evals-for-llms';
+const SAE_URL = '/research/building-llm-guardrails-with-saes/';
+const EVALS_URL = '/blog-post/how-to-build-custom-ai-evals-for-llms/';
 
 /* Line icons on a 24 grid, drawn with currentColor. */
 const ICON: Record<string, string> = {
@@ -245,7 +245,7 @@ const description =
   'Guardrails, red-teaming and evaluation for LLM products and agents. Built to your policy, tested against adaptive attackers, and delivered with the evidence your security review asks for.';
 
 const schema = serviceNodes({
-  path: '/services/llm-guardrails',
+  path: '/services/llm-guardrails/',
   name: 'LLM guardrails and security',
   description,
   serviceType: 'LLM guardrails, red-teaming and AI security',
@@ -263,10 +263,10 @@ const schema = serviceNodes({
   outputs: artifacts,
   relatedLink: [
     SAE_URL,
-    '/research/online-topic-guardrails-with-saes',
+    '/research/online-topic-guardrails-with-saes/',
     EVALS_URL,
-    '/blog-post/how-we-built-our-agent-stress-testing-platform-heckler',
-    '/blog-post/how-to-use-decision-models-as-guardrails',
+    '/blog-post/how-we-built-our-agent-stress-testing-platform-heckler/',
+    '/blog-post/how-to-use-decision-models-as-guardrails/',
     SOFT_PROMPT_URL,
   ],
   keywords: [
@@ -285,7 +285,7 @@ const schema = serviceNodes({
 <V2Layout
   title="LLM guardrails and security"
   description={description}
-  path="/services/llm-guardrails"
+  path="/services/llm-guardrails/"
   schema={schema}
 >
   <!-- ═══ HERO: the pinned scroll, on warm strata ════════════════ -->
@@ -310,7 +310,7 @@ const schema = serviceNodes({
               evidence your security review asks for.
             </p>
             <div class="sh-actions sh-in d2">
-              <a class="wipe" href="/contact">
+              <a class="wipe" href="/contact/">
                 <span class="wipe-fill"></span>
                 <span class="wipe-label">Scope your guardrails</span>
                 <span class="wipe-label" aria-hidden="true">→</span>
@@ -861,7 +861,7 @@ const schema = serviceNodes({
           Send us the product, the model and the policy. We send back a threat map and a plan.
         </p>
         <div class="sh-actions">
-          <a class="wipe" href="/contact">
+          <a class="wipe" href="/contact/">
             <span class="wipe-fill"></span>
             <span class="wipe-label">Scope your guardrails</span>
             <span class="wipe-label" aria-hidden="true">→</span>

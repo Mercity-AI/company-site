@@ -556,7 +556,7 @@ Future work follows from where the ceiling actually sits, which is in the input.
 
 ## Building vision models for sport?
 
-Do you need pose estimation or action recognition on your own footage? [Contact us](/contact).
+Do you need pose estimation or action recognition on your own footage? [Contact us](/contact/).
 
 ## References
 

@@ -14,7 +14,7 @@ const [lead, ...rest] = entries;
 const description =
   'Research logs from Mercity: what we tried, what held up, and the specific reason why, with the implementation detail included.';
 const schema = collectionNodes({
-  path: '/research',
+  path: '/research/',
   name: 'Research',
   description,
   items: entries.map((e) => ({ url: getResearchUrl(e), name: e.data.title })),
@@ -34,7 +34,7 @@ const schema = collectionNodes({
 <V2Layout
   title="Research"
   description={description}
-  path="/research"
+  path="/research/"
   schema={schema}
 >
   <ListHead
@@ -113,7 +113,7 @@ const schema = collectionNodes({
       <section class="band">
         <div class="shell">
           <p class="lede rv" data-rv>
-            The first logs are being written up. In the meantime, the <a class="inline-link" href="/blog">blog</a> has
+            The first logs are being written up. In the meantime, the <a class="inline-link" href="/blog/">blog</a> has
             the guides.
           </p>
         </div>
