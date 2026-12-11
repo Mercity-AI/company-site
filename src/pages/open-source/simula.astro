@@ -49,6 +49,7 @@
  * after edits.
  */
 import V2Layout from '@/layouts/V2Layout.astro';
+import Faq from '@/components/v2/Faq.astro';
 import { ORGANIZATION_ID, breadcrumbNode, webPageNode } from '@/utils/schema';
 import { absoluteImage, canonicalUrl } from '@/utils/seo';
 
@@ -869,6 +870,9 @@ const term = [
       </div>
     </div>
   </section>
+
+  <!-- ═══ QUESTIONS: the FAQPage JSON-LD, shown ═══════════════════ -->
+  <Faq faqs={faqs} title="Questions people ask about Simula." tint />
 
   <!-- ═══ CLOSER: the terminal ═════════════════════════════════════ -->
   <section class="term-band ink" id="start">

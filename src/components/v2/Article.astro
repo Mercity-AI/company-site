@@ -6,6 +6,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import EntryRow from '@/components/v2/EntryRow.astro';
+import Faq from '@/components/v2/Faq.astro';
 import { estimateReadingTime, formatDate } from '@/utils/blog';
 import type { EntryRowData } from '@/utils/blog';
 import 'katex/dist/katex.min.css';
@@ -22,6 +23,8 @@ interface Props {
 const { entry, backHref, section, more = [] }: Props = Astro.props;
 const { title, summary, category, publishedAt, updatedAt, authors, tags, image } = entry.data;
 const body = entry.body ?? '';
+/* The same questions the page's FAQPage JSON-LD carries, shown to readers. */
+const faqs = entry.data.jsonld?.faq ?? [];
 const readTime = estimateReadingTime(body || summary);
 const updated = updatedAt && updatedAt.getTime() > publishedAt.getTime() ? updatedAt : undefined;
 /* The research logs already open with their cover figure in the body;
@@ -77,6 +80,8 @@ const showCover = Boolean(
     )}
     <slot />
   </div>
+
+  <Faq faqs={faqs} variant="article" />
 
   {
     tags.length > 0 && (
