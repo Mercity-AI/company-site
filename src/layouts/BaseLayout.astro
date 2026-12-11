@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import BlurBackground from '@/components/BlurBackground.astro';
+import NewsletterSignup from '@/components/NewsletterSignup.astro';
 import '@/styles/global.css';
 import 'katex/dist/katex.min.css';
 import { DEFAULT_OG_IMAGE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteImage, fullTitle } from '@/utils/seo';
@@ -215,11 +216,12 @@ const year = new Date().getFullYear();
             <div class="max-w-[92rem] mx-auto px-6 lg:px-[3.25rem] py-16">
               <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
                 <div class="col-span-1 md:col-span-2">
-                  <h3 class="font-serif italic text-xl mb-6">Mercity</h3>
-                  <p class="text-slate-500 max-w-sm font-light leading-relaxed">
+                  <h3 class="font-serif italic text-xl mb-3">Mercity</h3>
+                  <p class="text-[15px] text-slate-500 max-w-lg font-light leading-relaxed">
                     Building the cognitive architecture for the next century. We are a research laboratory dedicated to
                     safe, general intelligence.
                   </p>
+                  <NewsletterSignup />
                 </div>
                 <div>
                   <h4 class="text-xs font-bold uppercase tracking-widest text-slate-900 mb-6">Sitemap</h4>
