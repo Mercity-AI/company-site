@@ -141,7 +141,7 @@ pnpm upload:images --no-optimize-jpeg
 | `--include-remote` | Process remote URLs in addition to local files. |
 | `--local-only` | Process only local files (default behavior). |
 | `--remote-only` | Process only remote URLs. |
-| `--allow-all-remote` | Allow all remote domains; default allowlist is `https://cdn.prod.website-files.com/`. |
+| `--allow-all-remote` | Allow all remote domains; default allowlist is the Webflow CDN hosts (`cdn.prod.website-files.com`, `uploads-ssl.webflow.com`, `assets-global.website-files.com`). |
 | `--no-optimize-jpeg` | Disable JPEG compression (compression is enabled by default). |
 | `--optimize-jpeg` | Explicitly enable JPEG compression (optional; default is already enabled). |
 | `--jpeg-quality <1-100>` | JPEG quality when optimization is enabled (default `70`). |

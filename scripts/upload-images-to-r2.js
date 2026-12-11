@@ -174,10 +174,16 @@ function isOurCdnUrl(url) {
   }
 }
 
+// Webflow's CDN hosts. Older posts still point at uploads-ssl.webflow.com.
+const WEBFLOW_ORIGINS = new Set([
+  'https://cdn.prod.website-files.com',
+  'https://uploads-ssl.webflow.com',
+  'https://assets-global.website-files.com',
+]);
+
 function isWebsiteFilesUrl(url) {
   try {
-    const u = new URL(url);
-    return u.origin === 'https://cdn.prod.website-files.com';
+    return WEBFLOW_ORIGINS.has(new URL(url).origin);
   } catch {
     return false;
   }
@@ -455,7 +461,7 @@ async function main() {
   console.log(`   Local images: ${enableLocal ? 'enabled' : 'disabled'}`);
   console.log(`   Remote images: ${enableRemote ? 'enabled' : 'disabled'}${enableRemote && args.includeRemote ? ' (--include-remote)' : ''}`);
   if (enableRemote) {
-    console.log(`   Remote filter: ${args.allowAllRemote ? 'all remote URLs allowed (--allow-all-remote)' : 'only https://cdn.prod.website-files.com/ (default)'}`);
+    console.log(`   Remote filter: ${args.allowAllRemote ? 'all remote URLs allowed (--allow-all-remote)' : 'only Webflow CDN URLs (default)'}`);
   }
   console.log(`   JPEG optimize: ${args.optimizeJpeg ? `enabled by default (q=${args.jpegQuality}; disable with --no-optimize-jpeg)` : 'disabled (--no-optimize-jpeg)'}`);
   console.log(`   Bucket: ${process.env.R2_BUCKET_NAME || '(dry-run)'}`);
