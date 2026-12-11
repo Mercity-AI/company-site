@@ -70,3 +70,20 @@ test('FAQs in the JSON-LD are shown on the page', { skip: !built && 'run pnpm bu
   }
   assert.deepEqual(bad, []);
 });
+
+test('every section heading can be linked to', { skip: !built && 'run pnpm build first' }, () => {
+  const bad = [];
+  for (const file of pages) {
+    const html = readFileSync(file, 'utf8');
+    const main = html.slice(html.indexOf('<main'), html.lastIndexOf('</main>'));
+    const ids = [...main.matchAll(/<h[23](?:\s[^>]*)?>/g)].map((m) => m[0].match(/\sid="([^"]+)"/)?.[1]);
+    if (ids.includes(undefined)) bad.push(`${relative(DIST, file)}: heading without an id`);
+    const dupes = ids.filter((id, i) => id && ids.indexOf(id) !== i);
+    if (dupes.length) bad.push(`${relative(DIST, file)}: repeated heading ids ${dupes.join(', ')}`);
+    const body = html.indexOf('class="shell art-body');
+    if (body !== -1 && /<h2[\s>]/.test(html.slice(body)) && !html.includes('data-h-link')) {
+      bad.push(`${relative(DIST, file)}: article headings without a section link`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});

@@ -5,7 +5,7 @@ import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
 import sitemap from '@astrojs/sitemap';
 import rehypeSlug from 'rehype-slug';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
+import { headingAnchors } from './src/utils/heading-anchors.mjs';
 import rehypeHighlight from 'rehype-highlight';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -115,6 +115,7 @@ export default defineConfig({
       },
     }),
     singleSitemapFile,
+    headingAnchors,
   ],
   vite: {
     plugins: [forceAllowAllHostsPlugin],
@@ -134,23 +135,15 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath],
       rehypePlugins: [
-        // Before rehype-slug, so ids follow the final heading levels'
-        // text (unchanged) and autolink wraps the demoted headings.
+        // Before rehype-slug, so ids follow the final heading levels.
         rehypeDemoteHeadings,
         rehypeSiteLinks,
         rehypeSlug,
         rehypeHighlight,
         rehypeKatex,
         rehypeScrollableTables,
-        [
-          rehypeAutolinkHeadings,
-          {
-            behavior: 'wrap',
-            properties: {
-              className: ['anchor'],
-            },
-          },
-        ],
+        // Heading links are added to the built HTML by headingAnchors
+        // (src/utils/heading-anchors.mjs), which also covers raw-HTML posts.
       ],
     }),
   },

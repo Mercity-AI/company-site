@@ -131,6 +131,21 @@ const showCover = Boolean(
   init_article_plots();
   init_article_videos();
   init_article_embeds();
+
+  /* Section links (added to the built HTML by heading-anchors.mjs): the
+     layout's in-page anchor handler does the scroll; this copies the URL. */
+  document.addEventListener('click', (e) => {
+    const link = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[data-h-link]');
+    if (!link || !navigator.clipboard) return;
+    const url = location.origin + location.pathname + link.getAttribute('href');
+    navigator.clipboard.writeText(url).then(
+      () => {
+        link.dataset.copied = '';
+        setTimeout(() => delete link.dataset.copied, 1500);
+      },
+      () => {},
+    );
+  });
 </script>
 
 <style>
