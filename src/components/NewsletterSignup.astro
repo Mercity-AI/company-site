@@ -1,38 +1,131 @@
 ---
 // Kit (ConvertKit) form "Mercity website footer".
 // Works without JS (plain POST to Kit); with JS it submits via fetch so the visitor stays on the page.
+// Styled with the V2Layout tokens (--display, --ink, --line, ...), so it only belongs inside that layout.
 const KIT_FORM_ID = '10303238';
 const action = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
 ---
 
-<div class="mt-10 max-w-md" data-newsletter>
-  <h4 class="font-serif italic text-xl text-slate-900 mb-3">Sign up for our newsletter</h4>
-  <p class="text-sm text-slate-500 font-light leading-relaxed mb-4">
-    Research notes, the latest from Mercity, and what's new in AI.
-  </p>
-  <form action={action} method="post" class="flex flex-col sm:flex-row gap-2" data-newsletter-form novalidate>
-    <label for="newsletter-email" class="sr-only">Email address</label>
+<div class="nl" data-newsletter>
+  <h4 class="nl-title">Sign up for our newsletter</h4>
+  <p class="nl-blurb">Research notes, the latest from Mercity, and what's new in AI.</p>
+  <form action={action} method="post" class="nl-form" data-newsletter-form novalidate>
+    <label for="newsletter-email" class="nl-sr">Email address</label>
     <input
       id="newsletter-email"
+      class="nl-input"
       type="email"
       name="email_address"
       placeholder="you@company.com"
       autocomplete="email"
       required
-      class="flex-1 min-w-0 rounded-full border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-slate-400 focus:ring-2 focus:ring-slate-200 transition"
     />
-    <button
-      type="submit"
-      class="rounded-full bg-slate-900 px-5 py-2.5 text-xs font-bold uppercase tracking-widest text-white hover:bg-slate-700 disabled:opacity-60 disabled:cursor-wait transition-colors"
-      data-newsletter-submit
-    >
-      Subscribe
-    </button>
+    <button type="submit" class="nl-button" data-newsletter-submit>Subscribe</button>
   </form>
-  <p class="mt-3 min-h-[1.25rem] text-sm font-light" role="status" aria-live="polite" data-newsletter-status></p>
+  <p class="nl-status" role="status" aria-live="polite" data-newsletter-status></p>
 </div>
 
-<script is:inline data-astro-rerun>
+<style>
+  .nl {
+    margin-top: 32.4px;
+    max-width: 380px;
+  }
+  /* Same type as the footer's "Mercity" wordmark (.v2-foot-mark). */
+  .nl-title {
+    font-family: var(--display);
+    font-size: 18.9px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  /* Same type as the description under the wordmark (.v2-foot-brand p). The wordmark is an
+     inline link, so its visible gap to the description is ~4px taller than its 12.6px margin;
+     16.4px here makes the two gaps match on screen. */
+  .nl-blurb {
+    margin-top: 16.4px;
+    font-size: 12.6px;
+    line-height: 1.7;
+    color: var(--ink-3);
+  }
+  .nl-form {
+    display: flex;
+    gap: 7.2px;
+    margin-top: 14.4px;
+  }
+  .nl-input {
+    flex: 1;
+    min-width: 0;
+    padding: 8.1px 10.8px;
+    border: 1px solid var(--line-2);
+    border-radius: 0;
+    background: var(--surface);
+    font: inherit;
+    font-size: 12.15px;
+    color: var(--ink);
+    transition: border-color 300ms var(--ease);
+  }
+  .nl-input::placeholder {
+    color: var(--n-400);
+  }
+  .nl-input:focus {
+    outline: none;
+    border-color: var(--ink);
+  }
+  /* Matches the nav's .v2-cta button. */
+  .nl-button {
+    padding: 8.1px 16.2px;
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    background: var(--ink);
+    color: var(--n-50);
+    font-family: inherit;
+    font-size: 10.35px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 300ms var(--ease),
+      border-color 300ms var(--ease);
+  }
+  .nl-button:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+  }
+  .nl-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .nl-status {
+    min-height: 1.7em;
+    margin-top: 9px;
+    font-size: 12.15px;
+    line-height: 1.7;
+    color: var(--ink-2);
+  }
+  .nl-status[data-tone='error'] {
+    color: hsl(0 65% 45%);
+  }
+  .nl-status a {
+    text-decoration: underline;
+  }
+  .nl-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  @media (max-width: 400px) {
+    .nl-form {
+      flex-direction: column;
+    }
+  }
+</style>
+
+<script is:inline>
   (() => {
     document.querySelectorAll('[data-newsletter]').forEach((root) => {
       const form = root.querySelector('[data-newsletter-form]');
@@ -43,13 +136,12 @@ const action = `https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`;
 
       const setStatus = (text, tone, link) => {
         status.textContent = text;
-        status.className = `mt-3 min-h-[1.25rem] text-sm font-light ${tone === 'error' ? 'text-red-600' : 'text-slate-600'}`;
+        status.dataset.tone = tone;
         if (link) {
           const a = document.createElement('a');
           a.href = link.href;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
-          a.className = 'underline hover:text-slate-900';
           a.textContent = link.text;
           status.append(' ', a);
         }
