@@ -1,6 +1,7 @@
 ---
 title: How to Build Real Time Voice Cloning Pipelines
 slug: how-to-build-real-time-voice-cloning-pipelines
+metaDescription: 'How to build a real-time voice cloning pipeline with Bark, OpenVoice and Coqui, and use it in a custom text-to-speech system.'
 publishedAt: '2024-07-22'
 createdAt: '2024-05-23'
 updatedAt: '2024-07-22'

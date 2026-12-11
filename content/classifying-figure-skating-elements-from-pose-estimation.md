@@ -1,6 +1,7 @@
 ---
 title: Classifying Figure Skating Elements from Pose Estimation
 slug: classifying-figure-skating-elements-from-pose-estimation
+metaDescription: 'Five models classify figure skating elements from pose alone and hit one ceiling: spins classify well, edge jumps do not, as COCO-17 has no foot keypoints.'
 publishedAt: '2026-07-27'
 summary: >-
   We trained five architectures (recurrent, attention-based, and

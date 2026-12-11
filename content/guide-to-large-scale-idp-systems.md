@@ -1,6 +1,7 @@
 ---
 title: Comprehensive guide to Large Scale IDP Systems
 slug: guide-to-large-scale-idp-systems
+metaDescription: 'What a large-scale intelligent document processing (IDP) system is made of, and how to build and optimize one with LLMs.'
 publishedAt: '2025-04-18'
 createdAt: '2025-04-18'
 updatedAt: '2025-04-18'

@@ -1,6 +1,7 @@
 ---
 title: Building Medical AI assistants with Visual LLMs
 slug: building-medical-ai-assistants-with-visual-llms
+metaDescription: 'A pipeline that uses visual LLMs to read medical images such as CT scans and MRIs and extract insights, for medical AI assistants.'
 publishedAt: '2024-05-17'
 createdAt: '2024-05-17'
 updatedAt: '2024-05-17'

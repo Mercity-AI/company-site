@@ -1,6 +1,7 @@
 ---
 title: Extensive study of AI applications in Virtual Reality
 slug: ai-in-virtual-reality
+metaDescription: 'How AI makes VR more immersive and realistic, from generated textures and lighting to sound effects and more responsive virtual worlds.'
 publishedAt: '2023-08-16'
 createdAt: '2023-08-16'
 updatedAt: '2023-08-16'

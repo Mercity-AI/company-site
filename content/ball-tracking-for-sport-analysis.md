@@ -1,6 +1,7 @@
 ---
 title: AI Ball Tracking for Sport Analysis
 slug: ball-tracking-for-sport-analysis
+metaDescription: 'How AI ball tracking works for sport analysis in basketball, soccer, football and cricket, comparing newer deep learning methods with older ones.'
 publishedAt: '2025-05-26'
 createdAt: '2024-04-22'
 updatedAt: '2025-05-26'

@@ -1,6 +1,7 @@
 ---
 title: Taxonomical Classification Using Large Language Models
 slug: taxonomical-classification-using-large-language-models
+metaDescription: 'Taxonomy classification with LLMs: zero- and few-shot prompts, embedding retrieval, fine-tuning, and which designs help long-tail categories at scale.'
 publishedAt: '2026-04-19'
 summary: >-
   A practical guide to taxonomical classification with LLMs — covering zero-shot

@@ -1,6 +1,7 @@
 ---
 title: Comparing Diffusion and GAN-based Image Upscaling Techniques
 slug: comparing-diffusion-and-gan-image-upscaling-techniques
+metaDescription: 'A benchmark of open image upscaling methods (GAN, diffusion and classical) measured on quality, error and speed.'
 publishedAt: '2024-06-05'
 createdAt: '2024-06-05'
 updatedAt: '2024-06-05'

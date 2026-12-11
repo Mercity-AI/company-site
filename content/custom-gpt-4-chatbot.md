@@ -1,6 +1,7 @@
 ---
 title: In-depth guide to building a custom GPT-4 chatbot on your data
 slug: custom-gpt-4-chatbot
+metaDescription: 'How to build a custom GPT-4 chatbot on your own knowledge base, with prompt engineering for accurate, domain-specific answers.'
 publishedAt: '2025-09-13'
 createdAt: '2023-06-15'
 updatedAt: '2025-09-11'

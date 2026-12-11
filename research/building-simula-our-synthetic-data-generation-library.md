@@ -1,6 +1,7 @@
 ---
 title: 'Building Simula: Our Synthetic Data Generation Library'
 slug: building-simula-our-synthetic-data-generation-library
+metaDescription: 'Why we built Simula, a CLI-first Python library for synthetic data: taxonomies as coverage maps, sampling, generator-critic loops and lessons learned.'
 publishedAt: '2026-07-07'
 summary: >-
   Why we built simula, a compact CLI-first Python library for schema-shaped and

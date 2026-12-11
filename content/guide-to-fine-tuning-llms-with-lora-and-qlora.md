@@ -1,6 +1,7 @@
 ---
 title: In-depth guide to fine-tuning LLMs with LoRA and QLoRA
 slug: guide-to-fine-tuning-llms-with-lora-and-qlora
+metaDescription: 'How QLoRA works and how to fine-tune LLMs with LoRA and QLoRA in Hugging Face, plus the latest quantization-based training methods.'
 publishedAt: '2025-05-22'
 createdAt: '2023-10-22'
 updatedAt: '2025-05-22'

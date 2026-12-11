@@ -1,6 +1,7 @@
 ---
 title: In-Depth Guide to Visual Language Models
 slug: advanced-guide-to-visual-language-models
+metaDescription: 'How visual language models work from scratch: CLIP, image embeddings and the other parts, plus how to train a visual language model yourself.'
 publishedAt: '2024-06-02'
 createdAt: '2024-06-02'
 updatedAt: '2024-06-02'

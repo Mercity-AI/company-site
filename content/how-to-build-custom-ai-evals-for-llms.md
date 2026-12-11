@@ -1,6 +1,7 @@
 ---
 title: How to Build Custom Evals for LLMs
 slug: how-to-build-custom-ai-evals-for-llms
+metaDescription: 'How to build custom LLM evals for enterprise AI: why public benchmarks fall short and how to set up internal evaluation pipelines.'
 publishedAt: '2025-09-14'
 createdAt: '2025-07-08'
 updatedAt: '2025-09-14'

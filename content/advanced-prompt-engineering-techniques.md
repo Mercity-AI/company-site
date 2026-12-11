@@ -1,6 +1,7 @@
 ---
 title: Advanced Prompt Engineering Techniques
 slug: advanced-prompt-engineering-techniques
+metaDescription: 'Advanced prompt engineering for production: chain-of-thought, self-consistency, ReAct, tree of thoughts and when each one helps.'
 publishedAt: '2025-04-20'
 createdAt: '2023-08-25'
 updatedAt: '2025-04-20'

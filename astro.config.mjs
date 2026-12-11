@@ -1,4 +1,5 @@
 import { readdir, rename, rm } from 'node:fs/promises';
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import { unified } from '@astrojs/markdown-remark';
@@ -26,6 +27,34 @@ const forceAllowAllHostsPlugin = {
   },
 };
 
+// <lastmod> for the sitemap: each post's and log's updatedAt (else
+// publishedAt), read from the frontmatter, and the newest of those for the
+// listings and the home page. Other pages carry no date rather than a guess.
+const SITE = 'https://www.mercity.ai';
+function frontmatterDates(dir, prefix) {
+  const out = new Map();
+  for (const name of readdirSync(new URL(dir, import.meta.url))) {
+    if (!/\.mdx?$/.test(name)) continue;
+    const text = readFileSync(new URL(dir + name, import.meta.url), 'utf8');
+    const head = text.split(/^---\s*$/m)[1] ?? '';
+    const field = (key) => head.match(new RegExp(`^${key}:\\s*['"]?([^'"\\n]+)`, 'm'))?.[1]?.trim();
+    const slug = field('slug') ?? name.replace(/\.mdx?$/, '');
+    const date = field('updatedAt') ?? field('publishedAt');
+    if (date && !Number.isNaN(Date.parse(date))) out.set(`${SITE}${prefix}${slug}/`, new Date(date));
+  }
+  return out;
+}
+const postDates = frontmatterDates('./content/', '/blog-post/');
+const researchDates = frontmatterDates('./research/', '/research/');
+const newest = (dates) => new Date(Math.max(...[...dates.values()].map(Number)));
+const lastmodByUrl = new Map([
+  ...postDates,
+  ...researchDates,
+  [`${SITE}/blog/`, newest(postDates)],
+  [`${SITE}/research/`, newest(researchDates)],
+  [`${SITE}/`, newest(new Map([...postDates, ...researchDates]))],
+]);
+
 // @astrojs/sitemap always writes sitemap-index.xml pointing at
 // sitemap-0.xml. The site serves one file at /sitemap.xml instead, so this
 // renames the chunk and drops the index. It must come after sitemap() in
@@ -45,7 +74,7 @@ const singleSitemapFile = {
 };
 
 export default defineConfig({
-  site: 'https://www.mercity.ai',
+  site: SITE,
   // Every page is a directory (/blog/ -> /blog/index.html) and nginx 301s
   // /blog to /blog/. Internal links carry the slash so no click or crawl
   // pays that hop; tests/links.test.mjs fails a build that links without it.
@@ -78,7 +107,13 @@ export default defineConfig({
   integrations: [
     mdx(),
     // Plain URL list: the site has no news, image, video or hreflang entries.
-    sitemap({ namespaces: { news: false, xhtml: false, image: false, video: false } }),
+    sitemap({
+      namespaces: { news: false, xhtml: false, image: false, video: false },
+      serialize(item) {
+        const lastmod = lastmodByUrl.get(item.url);
+        return lastmod ? { ...item, lastmod: lastmod.toISOString() } : item;
+      },
+    }),
     singleSitemapFile,
   ],
   vite: {

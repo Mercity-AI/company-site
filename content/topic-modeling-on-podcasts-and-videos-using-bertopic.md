@@ -1,6 +1,7 @@
 ---
 title: How to do Topic Modeling on Podcasts and Videos
 slug: topic-modeling-on-podcasts-and-videos-using-bertopic
+metaDescription: 'How to use BERTopic for topic modeling on podcasts and videos, turning transcripts into topics you can analyse.'
 publishedAt: '2024-05-22'
 createdAt: '2024-05-22'
 updatedAt: '2024-05-22'

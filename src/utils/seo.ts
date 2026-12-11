@@ -4,11 +4,17 @@ export const SITE_DESCRIPTION =
 export const SITE_URL = 'https://www.mercity.ai';
 export const DEFAULT_OG_IMAGE = '/banner.png';
 
+/* Search results cut titles at about 60 characters, so the brand suffix
+   is added only when the whole title still fits. A long post title keeps
+   its own words instead of losing them to " | Mercity Research". */
+export const TITLE_MAX = 60;
+
 export function fullTitle(title?: string): string {
   if (!title || title === SITE_NAME) {
     return SITE_NAME;
   }
-  return `${title} | ${SITE_NAME}`;
+  const withSuffix = `${title} | ${SITE_NAME}`;
+  return withSuffix.length <= TITLE_MAX ? withSuffix : title;
 }
 
 export function absoluteUrl(path: string): string {
