@@ -79,7 +79,7 @@ const schema = collectionNodes({
           )}
           <a class="lead rv" data-rv href={getResearchUrl(lead)}>
             <figure class="lead-art">
-              <img src={lead.data.image} alt="" loading="eager" decoding="async" />
+              <img src={lead.data.image} alt="" loading="eager" fetchpriority="high" decoding="async" />
             </figure>
             <div class="lead-body">
               <span class="lead-kicker">

@@ -68,7 +68,7 @@ const showCover = Boolean(
     {
       showCover && (
         <figure class="art-cover rv" data-rv style="--rv-delay:300ms">
-          <img src={image} alt="" loading="eager" decoding="async" />
+          <img src={image} alt="" loading="eager" fetchpriority="high" decoding="async" />
         </figure>
       )
     }
