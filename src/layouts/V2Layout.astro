@@ -135,9 +135,9 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
     {type === 'article' && author && <meta property="article:author" content={author} />}
     {type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
 
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="language" content="English" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <script type="application/ld+json" is:inline set:html={jsonLd} />
 
