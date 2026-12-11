@@ -108,7 +108,9 @@ test('every built page has one valid JSON-LD graph', { skip: !built && 'no dist/
       if (url.startsWith('https://mercity.ai')) assert.fail(`${where}: ${path} uses the bare host: ${url}`);
     }
 
-    // The page node's URL is the canonical URL.
+    // The page node's URL is the canonical URL. A noindex page (the 404)
+    // carries no canonical, since it asks not to be indexed.
+    if (/<meta name="robots" content="noindex/.test(html)) continue;
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     const page = graph.find((n) => types(n).some((t) => /Page$/.test(t)));
     assert.equal(page.url, canonical, `${where}: page url differs from canonical`);

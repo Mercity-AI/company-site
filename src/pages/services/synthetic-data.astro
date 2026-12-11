@@ -22,9 +22,9 @@ import { getCollection } from 'astro:content';
 import V2Layout from '@/layouts/V2Layout.astro';
 import { serviceNodes } from '@/utils/schema';
 
-const OSS_URL = '/open-source/simula';
+const OSS_URL = '/open-source/simula/';
 const GITHUB_URL = 'https://github.com/Mercity-AI/Simula';
-const LOG_URL = '/research/building-simula-our-synthetic-data-generation-library';
+const LOG_URL = '/research/building-simula-our-synthetic-data-generation-library/';
 const HF_DATASETS_URL = 'https://huggingface.co/datasets?author=Mercity';
 // Public dataset repos under huggingface.co/Mercity, typed in by hand
 // as on the home page ("test" left out). Update both places together.
@@ -734,6 +734,10 @@ const industries = [
 
 const faqs = [
   {
+    q: 'What is synthetic data?',
+    a: 'Synthetic data is training data that is generated rather than collected: examples written by models and pipelines to cover what your real data lacks. It is used to train and evaluate language models when real data is too scarce, too sensitive or too costly to label, and every sample needs checking before it is trained on.',
+  },
+  {
     q: 'Will training on synthetic data degrade our model?',
     a: 'Degradation comes from a model training on unchecked model output, round after round. We plan coverage before we generate, verify every sample with an independent model, and measure each round against an evaluation agreed with you before we scale.',
   },
@@ -763,7 +767,7 @@ const description =
   'Large-scale synthetic data for model training and evaluation, engineered around your domain, verified sample by sample, and yours to keep.';
 
 const schema = serviceNodes({
-  path: '/services/synthetic-data',
+  path: '/services/synthetic-data/',
   name: 'Synthetic data generation',
   description,
   serviceType: 'Synthetic data generation for model training and evaluation',
@@ -788,7 +792,7 @@ const schema = serviceNodes({
 <V2Layout
   title="Synthetic data generation"
   description={description}
-  path="/services/synthetic-data"
+  path="/services/synthetic-data/"
   schema={schema}
   image="/simula-og.jpg"
 >
@@ -808,7 +812,8 @@ const schema = serviceNodes({
         <div class="shell sh-copy-in">
           <h1 class="sh-in"><span>Large-scale synthetic data,</span> <span>engineered for training your models.</span></h1>
           <p class="sh-in d1">
-            Generating training data at scale is the work we have specialised in for years. We have produced more than 100
+            Synthetic data is training data that is generated rather than collected: examples written by models and
+            pipelines to cover what your real data lacks. Generating it at scale is the work we have specialised in for years. We have produced more than 100
             billion tokens for client projects, and our clients have trained state-of-the-art models on it.
           </p>
           <p class="sh-in d1">
@@ -816,7 +821,7 @@ const schema = serviceNodes({
             with fewer retraining cycles.
           </p>
           <div class="sh-actions sh-in d2">
-            <a class="btn-l" href="/contact">
+            <a class="btn-l" href="/contact/">
               <span class="btn-l-fill"></span>
               <span class="btn-l-label">Scope your dataset</span>
               <span class="btn-l-label" aria-hidden="true">→</span>
@@ -1314,7 +1319,7 @@ const schema = serviceNodes({
             </div>
           ))
         }
-        <a class="strip-cell strip-link rv" data-rv style="--rv-delay:240ms" href="/contact">
+        <a class="strip-cell strip-link rv" data-rv style="--rv-delay:240ms" href="/contact/">
           <span class="strip-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" set:html={ICON.chat} />
           </span>
@@ -1362,7 +1367,7 @@ const schema = serviceNodes({
           a proposal for the first sample.
         </p>
         <div class="sh-actions">
-          <a class="btn-l" href="/contact">
+          <a class="btn-l" href="/contact/">
             <span class="btn-l-fill"></span>
             <span class="btn-l-label">Scope your dataset</span>
             <span class="btn-l-label" aria-hidden="true">→</span>

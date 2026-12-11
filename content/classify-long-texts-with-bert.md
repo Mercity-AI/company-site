@@ -1,6 +1,7 @@
 ---
 title: How to Classify Long Documents and Texts with BERT Models
 slug: classify-long-texts-with-bert
+metaDescription: 'BERT struggles with long documents. This guide shows practical ways to classify long texts with BERT models despite the context limit.'
 publishedAt: '2024-04-10'
 createdAt: '2024-04-10'
 updatedAt: '2024-04-10'

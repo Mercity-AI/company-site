@@ -21,21 +21,21 @@ const contactApiBaseUrl = import.meta.env.PUBLIC_CONTACT_API_BASE_URL ?? 'http:/
 const description = 'Send Mercity the task, the model you use now and where it falls short, or book a 30-minute call.';
 const schema = [
   webPageNode({
-    path: '/contact',
+    path: '/contact/',
     name: 'Contact',
     description,
     type: 'ContactPage',
     mainEntity: { '@id': ORGANIZATION_ID },
     breadcrumb: true,
   }),
-  breadcrumbNode('/contact', [{ name: 'Contact' }]),
+  breadcrumbNode('/contact/', [{ name: 'Contact' }]),
 ];
 ---
 
 <V2Layout
   title="Contact"
   description={description}
-  path="/contact"
+  path="/contact/"
   schema={schema}
 >
   <ListHead

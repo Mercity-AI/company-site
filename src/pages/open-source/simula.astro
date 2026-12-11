@@ -49,15 +49,16 @@
  * after edits.
  */
 import V2Layout from '@/layouts/V2Layout.astro';
+import Faq from '@/components/v2/Faq.astro';
 import { ORGANIZATION_ID, breadcrumbNode, webPageNode } from '@/utils/schema';
 import { absoluteImage, canonicalUrl } from '@/utils/seo';
 
 const GITHUB_URL = 'https://github.com/Mercity-AI/Simula';
-const SERVICE_URL = '/services/synthetic-data';
+const SERVICE_URL = '/services/synthetic-data/';
 const DOCS_URL = 'https://simula.readthedocs.io/en/latest/index.html';
 const INSTALL = 'pip install simula-gen';
 
-const PATH = '/open-source/simula';
+const PATH = '/open-source/simula/';
 const TITLE = 'Simula: open-source synthetic data generation';
 const DESCRIPTION =
   'Simula is an open-source framework that generates large, diverse synthetic datasets for training models. It plans what every record covers, has a model write it, has a second model check it, and keeps the lineage of every row. MIT licensed.';
@@ -65,7 +66,7 @@ const DESCRIPTION =
    share the name (AEO/GEO audit, Nov 2026). Facts from PyPI (simula-gen:
    MIT, Python 3.11+) and the repo. No version here: it would go stale. */
 const APP_ID = `${canonicalUrl(PATH)}#software`;
-const LOG_PATH = '/research/building-simula-our-synthetic-data-generation-library';
+const LOG_PATH = '/research/building-simula-our-synthetic-data-generation-library/';
 /* Every answer restates figures and copy shown on this page. */
 const faqs = [
   {
@@ -155,6 +156,18 @@ const schema = [
     license: 'https://opensource.org/license/mit',
     targetProduct: { '@id': APP_ID },
     author: { '@id': ORGANIZATION_ID },
+    // Simula implements Google's method; credit the paper (schema only,
+    // the page itself does not link it).
+    isBasedOn: {
+      '@type': 'ScholarlyArticle',
+      name: 'Reasoning-Driven Synthetic Data Generation and Evaluation',
+      url: 'https://arxiv.org/abs/2603.29791',
+      author: ['T. R. Davidson', 'B. Seguin', 'E. Bacis', 'C. Ilharco', 'H. Harkous'].map((name) => ({
+        '@type': 'Person',
+        name,
+      })),
+      datePublished: '2026',
+    },
   },
   breadcrumbNode(PATH, [{ name: 'Simula' }]),
 ];
@@ -428,7 +441,7 @@ const term = [
 
 <V2Layout
   title={TITLE}
-  description={DESCRIPTION}
+  description="Simula is an open-source, MIT-licensed framework for large, diverse synthetic datasets, with planned coverage, model checks and per-row lineage."
   path={PATH}
   schema={schema}
   image="/simula-og.jpg"
@@ -858,6 +871,9 @@ const term = [
     </div>
   </section>
 
+  <!-- ═══ QUESTIONS: the FAQPage JSON-LD, shown ═══════════════════ -->
+  <Faq faqs={faqs} title="Questions people ask about Simula." tint />
+
   <!-- ═══ CLOSER: the terminal ═════════════════════════════════════ -->
   <section class="term-band ink" id="start">
     <div class="shell term-in">
@@ -865,7 +881,7 @@ const term = [
         <h2>Install it and run the quickstart.</h2>
         <p>
           Need it across a cluster, or would you rather we build the dataset for you?
-          <a class="term-ask" href="/contact">Talk to us<span aria-hidden="true">→</span></a>
+          <a class="term-ask" href="/contact/">Talk to us<span aria-hidden="true">→</span></a>
         </p>
         <div class="os-actions">
           <a class="btn-light" href={GITHUB_URL} target="_blank" rel="noopener noreferrer">

@@ -8,6 +8,7 @@ This folder contains utilities for blog image upload, validation, and optimizati
 |---|---|---|
 | `scripts/import-notion.js` | `pnpm import:notion` | Import Notion-exported markdown + asset folders into `content/` and `public/blog/`. |
 | `scripts/upload-images-to-r2.js` | `pnpm upload:images` | Upload images to Cloudflare R2 and rewrite Markdown references to CDN URLs. |
+| `scripts/localize-webflow-covers.mjs` | `pnpm localize:covers` | Download cover images that still load from Webflow into `public/blog/<slug>/` and point each post's `image:` at the local copy. `--dry-run` lists them. `pnpm upload:images --local-only` can move them to R2 later. |
 | `scripts/check-images.js` | `pnpm check:images` | Validate image references in Markdown files (local files + remote URLs). |
 | `scripts/image-optimizer.js` | Internal helper | Converts PNG to JPG and compresses large JPEGs (enabled by default). |
 
@@ -141,7 +142,7 @@ pnpm upload:images --no-optimize-jpeg
 | `--include-remote` | Process remote URLs in addition to local files. |
 | `--local-only` | Process only local files (default behavior). |
 | `--remote-only` | Process only remote URLs. |
-| `--allow-all-remote` | Allow all remote domains; default allowlist is `https://cdn.prod.website-files.com/`. |
+| `--allow-all-remote` | Allow all remote domains; default allowlist is the Webflow CDN hosts (`cdn.prod.website-files.com`, `uploads-ssl.webflow.com`, `assets-global.website-files.com`). |
 | `--no-optimize-jpeg` | Disable JPEG compression (compression is enabled by default). |
 | `--optimize-jpeg` | Explicitly enable JPEG compression (optional; default is already enabled). |
 | `--jpeg-quality <1-100>` | JPEG quality when optimization is enabled (default `70`). |

@@ -73,36 +73,36 @@ const navLinks: NavLink[] = [
     label: 'Services',
     children: [
       {
-        href: '/services/synthetic-data',
+        href: '/services/synthetic-data/',
         label: 'Synthetic data generation',
         note: 'Training and evaluation data for your domain',
       },
       {
-        href: '/services/llm-guardrails',
+        href: '/services/llm-guardrails/',
         label: 'LLM guardrails and security',
         note: 'Guardrails, red-teaming and evals for production AI',
       },
       {
-        href: '/services/model-optimization',
+        href: '/services/model-optimization/',
         label: 'Model optimization',
         note: 'Distillation, pruning and quantization for cheaper inference',
       },
     ],
   },
-  { href: '/research', label: 'Research' },
-  { href: '/blog', label: 'Blog' },
+  { href: '/research/', label: 'Research' },
+  { href: '/blog/', label: 'Blog' },
   {
     label: 'Open source',
-    children: [{ href: '/open-source/simula', label: 'Simula', note: 'Deliberate synthetic data generation' }],
+    children: [{ href: '/open-source/simula/', label: 'Simula', note: 'Deliberate synthetic data generation' }],
   },
-  { href: '/about', label: 'About' },
+  { href: '/about/', label: 'About' },
 ];
 
 /* Which top-level link owns the current page. Posts live under
    /blog-post/, so they light up Blog; anything under /services/ or
    /open-source/ lights up that dropdown's trigger. */
 const root = (p: string) => '/' + (p.split('/')[1] ?? '');
-const section = root(path === '/blog-post' || path.startsWith('/blog-post/') ? '/blog' : path);
+const section = root(path === '/blog-post/' || path.startsWith('/blog-post/') ? '/blog/' : path);
 const current = (href: string) => (root(href) === section ? 'page' : undefined);
 ---
 
@@ -112,6 +112,7 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title="Mercity research logs and posts" href="/rss.xml" />
 
     <title>{fullPageTitle}</title>
     <meta name="title" content={fullPageTitle} />
@@ -135,9 +136,9 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
     {type === 'article' && author && <meta property="article:author" content={author} />}
     {type === 'article' && tags.map((tag) => <meta property="article:tag" content={tag} />)}
 
-    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <meta name="language" content="English" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
 
     <script type="application/ld+json" is:inline set:html={jsonLd} />
 
@@ -415,7 +416,7 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
           }
         </nav>
         <div class="v2-bar-end">
-          <a href="/contact" class="v2-cta">Start a conversation</a>
+          <a href="/contact/" class="v2-cta">Start a conversation</a>
           <button
             type="button"
             class="v2-menu-btn"
@@ -447,7 +448,7 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
               )
             )
           }
-          <a href="/contact" class="v2-menu-contact">Contact us</a>
+          <a href="/contact/" class="v2-menu-contact">Contact us</a>
         </nav>
       </div>
     </header>
@@ -469,12 +470,12 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
           <div class="v2-foot-col">
             <span class="v2-foot-h">Site</span>
             <a href="/">Home</a>
-            <a href="/services/synthetic-data">Services</a>
-            <a href="/research">Research</a>
-            <a href="/blog">Blog</a>
-            <a href="/open-source/simula">Open source</a>
-            <a href="/about">About</a>
-            <a href="/contact">Contact</a>
+            <a href="/services/synthetic-data/">Services</a>
+            <a href="/research/">Research</a>
+            <a href="/blog/">Blog</a>
+            <a href="/open-source/simula/">Open source</a>
+            <a href="/about/">About</a>
+            <a href="/contact/">Contact</a>
             <a href="https://www.linkedin.com/company/mercity-ai/jobs/" target="_blank" rel="noopener noreferrer">Careers</a>
           </div>
           <div class="v2-foot-col">
@@ -1122,6 +1123,6 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
       })();
     </script>
 
-    <script is:inline src={`/v2-backdrops.js?v=${backdropsVersion}`}></script>
+    <script is:inline defer src={`/v2-backdrops.js?v=${backdropsVersion}`}></script>
   </body>
 </html>

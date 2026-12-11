@@ -1,0 +1,72 @@
+---
+/**
+ * Not found. Astro writes this to dist/404.html; nginx serves it with a
+ * real 404 status (`error_page 404 /404.html` in nginx.conf), so unknown
+ * URLs no longer return the home page with a 200.
+ */
+import V2Layout from '@/layouts/V2Layout.astro';
+import ListHead from '@/components/v2/ListHead.astro';
+
+const links = [
+  { href: '/', label: 'Home', note: 'What Mercity does' },
+  { href: '/research/', label: 'Research', note: 'Long-form research logs' },
+  { href: '/blog/', label: 'Blog', note: 'Guides and posts' },
+  { href: '/services/synthetic-data/', label: 'Synthetic data generation', note: 'Service' },
+  { href: '/services/llm-guardrails/', label: 'LLM guardrails and security', note: 'Service' },
+  { href: '/services/model-optimization/', label: 'Model optimization', note: 'Service' },
+  { href: '/open-source/simula/', label: 'Simula', note: 'Open-source synthetic data framework' },
+  { href: '/contact/', label: 'Contact', note: 'Tell us what you are building' },
+];
+---
+
+<V2Layout
+  title="Page not found"
+  description="This page does not exist on mercity.ai."
+  path="/404/"
+  noindex
+>
+  <ListHead
+    eyebrow="404"
+    title="This page does not exist."
+    lede={['The link may be old, or the address may have a typo.', 'These pages are a good place to start.']}
+  />
+
+  <section class="band">
+    <div class="shell">
+      <ul class="nf-links">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+              <span>{l.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</V2Layout>
+
+<style>
+  .nf-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 640px;
+    border-top: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+  }
+  .nf-links li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.12));
+  }
+  .nf-links a {
+    font-weight: 500;
+  }
+  .nf-links span {
+    opacity: 0.65;
+    text-align: right;
+  }
+</style>

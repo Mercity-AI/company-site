@@ -163,7 +163,7 @@ That idea became a category, which TypeSafe calls System One models, only two mo
 - [decision-model-minicpm5-2b-lora](https://huggingface.co/Mercity/decision-model-minicpm5-2b-lora): the 2B LoRA version, also Apache 2.0
 - [decision-model-data](https://huggingface.co/datasets/Mercity/decision-model-data): the typed decision examples we trained on, with each row's source and license
 - [Hugging Face bucket](https://huggingface.co/buckets/Mercity/Desicion-Model-Custom): code, logs, every checkpoint and the full technical report
-- [tripwire-nli-4b-lora](https://huggingface.co/Mercity/tripwire-nli-4b-lora): [Tripwire 4B](/blog-post/how-we-trained-a-4b-nli-model-to-catch-policy-violations), the 4B fine-tuned further to check an assistant's reply against a policy, trained on our [tripwire-nli](https://huggingface.co/datasets/Mercity/tripwire-nli) dataset
+- [tripwire-nli-4b-lora](https://huggingface.co/Mercity/tripwire-nli-4b-lora): [Tripwire 4B](/blog-post/how-we-trained-a-4b-nli-model-to-catch-policy-violations/), the 4B fine-tuned further to check an assistant's reply against a policy, trained on our [tripwire-nli](https://huggingface.co/datasets/Mercity/tripwire-nli) dataset
 
 ## What Is a Decision Model?
 
@@ -179,7 +179,7 @@ A pretrained LLM already reads labels from a prompt, so many decision models are
 
 </figure>
 
-Because the output is a probability over options you defined, it works like a smart if-statement: your code blocks, routes or escalates on the number, and the model cannot return an unoffered label or malformed JSON. It is also cheap: Jev charges \$0.042 per million input tokens and nothing for output, against \$0.20 to \$10 per million for general LLMs. We compared them with classifiers and LLM judges in our post on [using decision models as security guardrails](/blog-post/how-to-use-decision-models-as-guardrails).
+Because the output is a probability over options you defined, it works like a smart if-statement: your code blocks, routes or escalates on the number, and the model cannot return an unoffered label or malformed JSON. It is also cheap: Jev charges \$0.042 per million input tokens and nothing for output, against \$0.20 to \$10 per million for general LLMs. We compared them with classifiers and LLM judges in our post on [using decision models as security guardrails](/blog-post/how-to-use-decision-models-as-guardrails/).
 
 ## Should You Train Your Own Decision Model?
 
@@ -273,7 +273,7 @@ for model in ["Qwen/Qwen3-4B", "Qwen/Qwen3.5-4B"]:
 
 That loop changed our plan. We expected to use Qwen3-4B, but **Qwen3.5-4B** was 5 to 7 points better on the fast readout for natural-language sets, and its first chain was right 97% of the time on procedural tasks against 87%. The probe also showed the cost: chains about three times longer (median 1,801 tokens against 553), which set every compute budget after that.
 
-The switch also changed what LoRA had to touch. Qwen3.5-4B is a hybrid whose 24 of 32 layers are Gated DeltaNet linear attention, and default LoRA configs target only standard attention and MLP projections, so we also put **rank-32 LoRA adapters on the linear-attention projections**. On any hybrid, check which modules your adapters touch. Our [LoRA guide](/blog-post/guide-to-fine-tuning-llms-with-lora-and-qlora) covers the basics.
+The switch also changed what LoRA had to touch. Qwen3.5-4B is a hybrid whose 24 of 32 layers are Gated DeltaNet linear attention, and default LoRA configs target only standard attention and MLP projections, so we also put **rank-32 LoRA adapters on the linear-attention projections**. On any hybrid, check which modules your adapters touch. Our [LoRA guide](/blog-post/guide-to-fine-tuning-llms-with-lora-and-qlora/) covers the basics.
 
 ### Step 2: Build Training Data That Covers the Whole Space
 
@@ -406,9 +406,9 @@ The recipe transfers down a size with one twist. On a 2B version built on MiniCP
 
 Leaderboards are where most evaluation starts, and they disagree with each other. Depending on the board and the week, the top spot has belonged to GLiDE, StartLux, Clef or vLLM Semantic Router's d3, and many headline numbers are self-reported runs on public subsets. Community efforts like the [Decision Index reproduction kit](https://github.com/everettjf/decision-index) and the [Jev Atlas](https://ekazakos.github.io/jev-atlas/) help, but none of them measures your policies.
 
-That gap is why the eval that matters is built from real decisions your team has made. Measure **calibration as well as accuracy** on it, compare models with a paired bootstrap on the same questions to know whether a 1-point gain is real, and read outputs by hand, which is how we found that chains guessing at dataset conventions were right only 53 to 57% of the time, against about 90% for the rest. We wrote a longer guide on [building custom evals for LLMs](/blog-post/how-to-build-custom-ai-evals-for-llms).
+That gap is why the eval that matters is built from real decisions your team has made. Measure **calibration as well as accuracy** on it, compare models with a paired bootstrap on the same questions to know whether a 1-point gain is real, and read outputs by hand, which is how we found that chains guessing at dataset conventions were right only 53 to 57% of the time, against about 90% for the rest. We wrote a longer guide on [building custom evals for LLMs](/blog-post/how-to-build-custom-ai-evals-for-llms/).
 
-Offline evals still miss live traffic, so run the model in **shadow mode** before it blocks anything, logging its decisions next to what actually happened. If your decisions face customers, [Heckler](https://heckler.mercity.ai) can generate the conversations to test it against, and our study of [whether a decision model can guard a customer-facing agent](/blog-post/can-a-decision-model-guard-a-customer-facing-agent) shows what that testing finds.
+Offline evals still miss live traffic, so run the model in **shadow mode** before it blocks anything, logging its decisions next to what actually happened. If your decisions face customers, [Heckler](https://heckler.mercity.ai) can generate the conversations to test it against, and our study of [whether a decision model can guard a customer-facing agent](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/) shows what that testing finds.
 
 ## Cost, Infrastructure and Compliance in Production
 
@@ -424,4 +424,4 @@ The chains that cost money in routing also make compliance easier. Enterprises w
 
 All of this happened in two months, as decision models went from one launch to an ecosystem with public recipes, and the change to the LLM can stay small: frozen weights, LoRA and a readout over your labels. What remains hard is the same as for any model: data that covers your real traffic, calibration you can trust, and evals built on your own decisions.
 
-That is the work we do at Mercity: building custom models, synthetic data and evals for product and enterprise teams. Everything from this project is in our [Hugging Face bucket](https://huggingface.co/buckets/Mercity/Desicion-Model-Custom), both models are open weights ([4B](https://huggingface.co/Mercity/decision-model-qwen3.5-4b), [2B](https://huggingface.co/Mercity/decision-model-minicpm5-2b-lora)), and if you want a decision model trained on your own policies and data, [talk to us](https://www.mercity.ai/contact).
+That is the work we do at Mercity: building custom models, synthetic data and evals for product and enterprise teams. Everything from this project is in our [Hugging Face bucket](https://huggingface.co/buckets/Mercity/Desicion-Model-Custom), both models are open weights ([4B](https://huggingface.co/Mercity/decision-model-qwen3.5-4b), [2B](https://huggingface.co/Mercity/decision-model-minicpm5-2b-lora)), and if you want a decision model trained on your own policies and data, [talk to us](/contact/).
