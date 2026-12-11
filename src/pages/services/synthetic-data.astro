@@ -734,6 +734,10 @@ const industries = [
 
 const faqs = [
   {
+    q: 'What is synthetic data?',
+    a: 'Synthetic data is training data that is generated rather than collected: examples written by models and pipelines to cover what your real data lacks. It is used to train and evaluate language models when real data is too scarce, too sensitive or too costly to label, and every sample needs checking before it is trained on.',
+  },
+  {
     q: 'Will training on synthetic data degrade our model?',
     a: 'Degradation comes from a model training on unchecked model output, round after round. We plan coverage before we generate, verify every sample with an independent model, and measure each round against an evaluation agreed with you before we scale.',
   },
@@ -808,7 +812,8 @@ const schema = serviceNodes({
         <div class="shell sh-copy-in">
           <h1 class="sh-in"><span>Large-scale synthetic data,</span> <span>engineered for training your models.</span></h1>
           <p class="sh-in d1">
-            Generating training data at scale is the work we have specialised in for years. We have produced more than 100
+            Synthetic data is training data that is generated rather than collected: examples written by models and
+            pipelines to cover what your real data lacks. Generating it at scale is the work we have specialised in for years. We have produced more than 100
             billion tokens for client projects, and our clients have trained state-of-the-art models on it.
           </p>
           <p class="sh-in d1">

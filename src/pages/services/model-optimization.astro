@@ -300,6 +300,14 @@ const cases = [
 ];
 
 const faqs = [
+  {
+    q: 'What is model optimization?',
+    a: 'Model optimization makes a trained model faster and cheaper to run, through quantization, distillation, pruning and inference tuning, while holding its quality on the tasks you care about. We set the quality floor with you first, then measure every candidate against it.',
+  },
+  {
+    q: 'How do you prune an AI model?',
+    a: 'You remove the parts the model needs least, such as whole layers, then measure what that costs. With LaCo layer pruning on Qwen3-8B we merged layers to go from 36 to 30, a 16.7% smaller model that kept 78 to 94% of its reasoning scores. Knowledge fell much faster than reasoning, so we test both.',
+  },
   { q: 'How much quality will we lose?', a: 'You set the floor. We report the loss per task before anything ships.' },
   { q: 'Which technique do we need?', a: 'Usually two or three. We profile first, then choose.' },
   { q: 'Do you need our data?', a: 'A sample of your traffic, or a dataset like it. If you have neither, we generate one.' },
@@ -357,7 +365,8 @@ const schema = serviceNodes({
           <div class="sh-text">
             <h1 class="sh-in"><span class="sh-h1-lead">Optimizing models</span> <span class="sh-h1-rest">for <span class="nowrap">production-grade</span> high performance.</span></h1>
             <p class="sh-in d1">
-              We optimize models to deliver the performance your applications need, with less compute, lower latency, and reduced inference costs. <br />From quantization and fine-tuning to inference optimization and model compression, every improvement is engineered around your workloads and validated against your quality benchmarks.
+              Model optimization makes a trained model faster and cheaper to run, through quantization, distillation, pruning
+              and inference tuning, while holding its quality on the tasks you care about. We optimize models to deliver the performance your applications need, with less compute, lower latency, and reduced inference costs. <br />From quantization and fine-tuning to inference optimization and model compression, every improvement is engineered around your workloads and validated against your quality benchmarks.
             </p>
             <div class="sh-actions sh-in d2">
               <a class="wipe" href="/contact/">

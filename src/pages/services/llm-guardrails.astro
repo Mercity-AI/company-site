@@ -233,6 +233,18 @@ const cases = [
 ];
 
 const faqs = [
+  {
+    q: 'What is an LLM guardrail?',
+    a: 'An LLM guardrail is a check that runs around a language model and makes sure it only acts on what it should, and that what it sends back is correct and safe. It can block a prompt injection, redact personal data, stop a reply that breaks your policy, or hold a risky tool call for a person to approve.',
+  },
+  {
+    q: 'What are the types of AI guardrails?',
+    a: 'We group them by where they act. Input guardrails screen prompts for injection and personal data. Model guardrails train your policy into the model and watch its activations. Output guardrails check replies for policy, grounding and leaks. Action guardrails limit which tools the agent can use and when a person signs off.',
+  },
+  {
+    q: 'Do local LLMs have guardrails?',
+    a: 'Only what their makers trained in. Open-weight models usually ship with general safety training, but running one yourself means there is no provider filter around it and nothing that knows your policy. Input, output and action checks are yours to add, and a model you run locally is one you can train your policy into.',
+  },
   { q: 'We already use a guardrail API. Why this?', a: 'Generic filters miss your policy, your tools and your data. We cover what they miss.' },
   { q: 'Will guardrails make the product worse?', a: 'We measure false refusals alongside violations and tune both to your limits.' },
   { q: 'How much latency does it add?', a: 'Milliseconds for most checks. Heavy checks run only on high-risk paths.' },
@@ -305,7 +317,8 @@ const schema = serviceNodes({
           <div class="sh-text">
             <h1 class="sh-in">We build guardrails for your complex AI pipelines</h1>
             <p class="sh-in d1">
-              We build the control layer between your model and everything it touches: customers, money, regulated data
+              An LLM guardrail is a check that makes sure an AI agent only acts on what it should, and that what it sends
+              back is correct and safe. We build that control layer between your model and everything it touches: customers, money, regulated data
               and live systems. Every guardrail is written to your policy, attacked before launch, and delivered with the
               evidence your security review asks for.
             </p>
