@@ -34,11 +34,15 @@ const ORG_ALTERNATE_NAMES = ['Mercity AI', 'Mercity Research', 'Mercity Research
 const FOUNDED = '2023'; // as on /about
 const FOUNDER = 'Pranav Patel';
 const CONTACT_EMAIL = 'pranav@mercity.io'; // as on /contact and in the footer
+// Once Mercity has a Wikidata item, set its id here (for example 'Q123456789');
+// it is added to sameAs, the strongest entity link for answer engines.
+const WIKIDATA_ID = '';
 const ORG_SAME_AS = [
   'https://www.linkedin.com/company/mercity-ai/',
   'https://github.com/Mercity-AI',
   'https://huggingface.co/Mercity',
   'https://x.com/MercityAI',
+  ...(WIKIDATA_ID ? [`https://www.wikidata.org/wiki/${WIKIDATA_ID}`] : []),
 ];
 const ORG_KNOWS_ABOUT = [
   'Synthetic data generation',
@@ -378,6 +382,8 @@ export function articleNodes({ entry, path, type, section, citations = [], extra
     wordCount: countWords(entry.body),
     inLanguage: 'en',
     isAccessibleForFree: true,
+    // The headline and the lede are the parts a voice assistant should read.
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.art-head h1', '.art-lede'] },
     ...extra,
   });
 

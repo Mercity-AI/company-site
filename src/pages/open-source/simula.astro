@@ -155,6 +155,18 @@ const schema = [
     license: 'https://opensource.org/license/mit',
     targetProduct: { '@id': APP_ID },
     author: { '@id': ORGANIZATION_ID },
+    // Simula implements Google's method; credit the paper (schema only,
+    // the page itself does not link it).
+    isBasedOn: {
+      '@type': 'ScholarlyArticle',
+      name: 'Reasoning-Driven Synthetic Data Generation and Evaluation',
+      url: 'https://arxiv.org/abs/2603.29791',
+      author: ['T. R. Davidson', 'B. Seguin', 'E. Bacis', 'C. Ilharco', 'H. Harkous'].map((name) => ({
+        '@type': 'Person',
+        name,
+      })),
+      datePublished: '2026',
+    },
   },
   breadcrumbNode(PATH, [{ name: 'Simula' }]),
 ];

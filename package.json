@@ -11,7 +11,8 @@
     "test": "node --test tests/*.test.mjs",
     "import:notion": "node scripts/import-notion.js",
     "upload:images": "node scripts/upload-images-to-r2.js",
-    "check:images": "node scripts/check-images.js"
+    "check:images": "node scripts/check-images.js",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.3",
