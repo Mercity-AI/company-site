@@ -11,7 +11,7 @@ authors:
   - name: Pranav
 category: Computer Vision
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/64bd8caec9190e8c5783cc4c_visual_search.png
+  https://blog-cdn.mercity.ai/blog/how-to-build-a-visual-search-pipeline/64bd8caec9190e8c5783cc4c_visual_search.jpg
 jsonld:
   abstract: >-
     Mercity built a small visual product search engine in a Colab notebook with

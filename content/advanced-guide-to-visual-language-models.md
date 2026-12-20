@@ -13,7 +13,7 @@ authors:
   - name: Mathavan
 category: Visual Language Models
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/665cc28f93bb7a343ed2a36e_vlm-structure.png
+  https://blog-cdn.mercity.ai/blog/advanced-guide-to-visual-language-models/665cc28f93bb7a343ed2a36e_vlm-structure.jpg
 jsonld:
   abstract: >-
     This June 2024 guide explains how visual language models join an image

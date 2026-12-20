@@ -11,7 +11,7 @@ authors:
   - name: Mathavan
 category: AI Generated Podcasts
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/669e2ab88ee6f2223ffefa52_ai%20podcast%20geb.png
+  https://blog-cdn.mercity.ai/blog/step-by-step-guide-to-generate-podcasts-using-tts-and-llms-ai-elevenlabs/669e2ab88ee6f2223ffefa52_ai-podcast-geb.jpg
 jsonld:
   abstract: >-
     This 2024 guide builds an AI podcast generator in three stages. It downloads

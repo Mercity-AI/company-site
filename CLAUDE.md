@@ -747,6 +747,15 @@ silently.
   hero's animation was missing in production until 2026-11-19 because
   the old script was cached. Give any other public file that changes in
   place a new name or the same kind of query string.
+- **Our assets live on R2, not Webflow.** Since 2026-12-20 every image
+  Webflow hosted for us (the last were 17 covers on `uploads-ssl.webflow.com`)
+  and our own crowd-demo video, once on GitHub, are on
+  `blog-cdn.mercity.ai/blog/<slug>/`. `tests/assets.test.mjs` fails on any
+  Webflow URL in the sources or the build; `pnpm mirror:webflow` moves one
+  that an import brings back. Other people's images and videos (papers,
+  their repos) stay hotlinked on purpose. Do not test whether an R2 key
+  exists with a GET on the public URL before uploading: Cloudflare caches
+  the 404 for about three minutes. Use `HeadObject` or add a query string.
 - **Astro inlines small stylesheets** into the HTML instead of emitting a
   `.css` chunk. Grepping only `dist/_astro/*.css` will make a page's CSS look
   missing when it is present.

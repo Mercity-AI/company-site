@@ -11,7 +11,7 @@ authors:
   - name: Pranav
 category: AI in Sales
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/646bb76d631f79bb702dc523_sales-rewrite-hero2.png
+  https://blog-cdn.mercity.ai/blog/ai-to-write-better-sales-messages/646bb76d631f79bb702dc523_sales-rewrite-hero2.jpg
 jsonld:
   abstract: >-
     Mercity trained its own model to rewrite sales messages in plainer, less

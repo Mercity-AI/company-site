@@ -13,7 +13,7 @@ authors:
   - name: Yash
 category: Image Upscaling
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/6660da856d7a7bddccdbb499_image%20upscaling.png
+  https://blog-cdn.mercity.ai/blog/comparing-diffusion-and-gan-imgae-upscaling-techniques/6660da856d7a7bddccdbb499_image-upscaling.jpg
 jsonld:
   abstract: >-
     Mercity benchmarked four image upscalers (DiffBIR, ResShift, SUPIR and

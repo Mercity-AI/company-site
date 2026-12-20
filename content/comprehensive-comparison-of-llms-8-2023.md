@@ -11,7 +11,7 @@ authors:
   - name: Maithili Badhan
 category: Large Language Models
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/64d7c5a73e53d03e5fb42f33_comparison-llms.png
+  https://blog-cdn.mercity.ai/blog/comprehensive-comparison-of-llms-8-2023/64d7c5a73e53d03e5fb42f33_comparison-llms.jpg
 jsonld:
   abstract: >-
     Mercity's August 2023 comparison explains encoder-only, encoder-decoder and

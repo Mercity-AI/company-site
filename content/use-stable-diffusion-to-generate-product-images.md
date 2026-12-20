@@ -11,7 +11,7 @@ authors:
   - name: Pranav
 category: Stable Diffusion
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/64fded91f4607f9a8fc32c09_stable%20diffusion.png
+  https://blog-cdn.mercity.ai/blog/use-stable-diffusion-to-generate-product-images/64fded91f4607f9a8fc32c09_stable-diffusion.jpg
 jsonld:
   abstract: >-
     This September 2023 guide explains how Stable Diffusion's forward and

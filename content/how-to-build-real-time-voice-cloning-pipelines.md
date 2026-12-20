@@ -13,7 +13,7 @@ authors:
   - name: Mathavan
 category: Audio Cloning and TTS
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/664fac8511b91ff72a4d5b25_voice%20cloning.png
+  https://blog-cdn.mercity.ai/blog/how-to-build-real-time-voice-cloning-pipelines/664fac8511b91ff72a4d5b25_voice-cloning.jpg
 jsonld:
   abstract: >-
     Mercity published a voice cloning pipeline as its open-source

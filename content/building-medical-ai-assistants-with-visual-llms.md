@@ -13,7 +13,7 @@ authors:
   - name: Mathavan
 category: AI in Medical Industry
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/664760258cfa5fd5c1cdca4f_medical%20vllm.png
+  https://blog-cdn.mercity.ai/blog/building-medical-ai-assistants-with-visual-llms/664760258cfa5fd5c1cdca4f_medical-vllm.jpg
 jsonld:
   abstract: >-
     This May 2024 guide proposes a pipeline for a medical visual LLM assistant

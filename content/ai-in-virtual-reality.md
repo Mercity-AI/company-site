@@ -13,7 +13,7 @@ authors:
   - name: Maithili Badhan
 category: Virtual Reality
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/64dd170193fec362e8319125_ai-in-vr.png
+  https://blog-cdn.mercity.ai/blog/ai-in-virtual-reality/64dd170193fec362e8319125_ai-in-vr.jpg
 jsonld:
   abstract: >-
     This August 2023 survey covers the AI techniques then being applied to

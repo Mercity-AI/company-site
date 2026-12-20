@@ -13,7 +13,7 @@ authors:
   - name: Harshit
 category: Machine Learning
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/6616c7f8cbe7cb3ee37b2435_Screenshot%202024-04-10%20223945.png
+  https://blog-cdn.mercity.ai/blog/classify-long-texts-with-bert/6616c7f8cbe7cb3ee37b2435_Screenshot-2024-04-10-223945.jpg
 jsonld:
   abstract: >-
     This guide explains why BERT struggles with long documents (a 512-token

@@ -11,7 +11,7 @@ authors:
   - name: Pranav
 category: AI
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/648af64564f542cb9faea366_nlp-in-sales.png
+  https://blog-cdn.mercity.ai/blog/gpt-nlp-in-sales/648af64564f542cb9faea366_nlp-in-sales.jpg
 jsonld:
   abstract: >-
     Mercity's 2023 guide shows GPT-3, GPT-4 and NLP pipelines in sales from its

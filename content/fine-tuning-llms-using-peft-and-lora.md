@@ -11,7 +11,7 @@ authors:
   - name: Pranav Patel
 category: Large Language Models
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/64ac7af09311957ab6dbecc1_Peft%20finetuning.png
+  https://blog-cdn.mercity.ai/blog/fine-tuning-llms-using-peft-and-lora/64ac7af09311957ab6dbecc1_Peft-finetuning.jpg
 jsonld:
   abstract: >-
     Mercity's 2023 guide explains fine-tuning and the main parameter-efficient

@@ -13,7 +13,7 @@ authors:
   - name: Yash Vardhan
 category: NLP and LLMs
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/664e3a20593febe70525d4e5_topicmodeling.png
+  https://blog-cdn.mercity.ai/blog/topic-modeling-on-podcasts-and-videos-using-bertopic/664e3a20593febe70525d4e5_topicmodeling.jpg
 jsonld:
   abstract: >-
     This guide explains topic modeling, contrasts it with supervised topic

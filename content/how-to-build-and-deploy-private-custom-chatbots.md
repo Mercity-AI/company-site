@@ -11,7 +11,7 @@ authors:
   - name: Pranav Patel
 category: Model Deployment
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/654677323044e51137634350_private%20custom%20LLM.png
+  https://blog-cdn.mercity.ai/blog/how-to-build-and-deploy-private-custom-chatbots/654677323044e51137634350_private-custom-LLM.jpg
 jsonld:
   abstract: >-
     Mercity's stack for private LLM chatbots, as of November 2023, serves

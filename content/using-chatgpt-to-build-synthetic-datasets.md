@@ -11,7 +11,7 @@ authors:
   - name: Pranav
 category: Datasets
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/646741133d82451ca502c79b_synthetic-data-hero.png
+  https://blog-cdn.mercity.ai/blog/using-chatgpt-to-build-synthetic-datasets/646741133d82451ca502c79b_synthetic-data-hero.jpg
 jsonld:
   abstract: >-
     Mercity generated a synthetic dataset of complicated sentences paired with

@@ -11,7 +11,7 @@ authors:
   - name: Pranav Patel
 category: LLMs
 image: >-
-  https://uploads-ssl.webflow.com/640f56f76d313bbe39631bfd/650f6755ec1eba8db2438a6b_tool%20use.png
+  https://blog-cdn.mercity.ai/blog/guide-to-integrating-tools-and-apis-with-language-models/650f6755ec1eba8db2438a6b_tool-use.jpg
 jsonld:
   abstract: >-
     Mercity describes the pipeline it built to connect language models such as
