@@ -734,16 +734,12 @@ const industries = [
 
 const faqs = [
   {
-    q: 'What is synthetic data?',
-    a: 'Synthetic data is training data that is generated rather than collected: examples written by models and pipelines to cover what your real data lacks. It is used to train and evaluate language models when real data is too scarce, too sensitive or too costly to label, and every sample needs checking before it is trained on.',
-  },
-  {
     q: 'Will training on synthetic data degrade our model?',
     a: 'Degradation comes from a model training on unchecked model output, round after round. We plan coverage before we generate, verify every sample with an independent model, and measure each round against an evaluation agreed with you before we scale.',
   },
   {
     q: 'Do you need access to our data?',
-    a: 'No. We can generate from a specification written with your domain experts. If you can share samples, we use them to find what is missing and to match your formats.',
+    a: 'No. We can work from a specification we write with your domain experts. If you can share samples, we use them to find what is missing and to match your formats.',
   },
   {
     q: 'Who owns the dataset, and can we train on it?',
@@ -755,7 +751,7 @@ const faqs = [
   },
   {
     q: 'How much data can you generate?',
-    a: 'We have generated hundreds of billions of tokens for client projects. The volume is set by what your model needs, and the coverage report shows what each extra batch adds.',
+    a: 'We have generated more than 100 billion tokens for client projects. We set the volume by what your model needs, and the coverage report shows what each extra batch adds.',
   },
   {
     q: 'Can our ML team build this in-house?',
@@ -812,8 +808,7 @@ const schema = serviceNodes({
         <div class="shell sh-copy-in">
           <h1 class="sh-in"><span>Large-scale synthetic data,</span> <span>engineered for training your models.</span></h1>
           <p class="sh-in d1">
-            Synthetic data is training data that is generated rather than collected: examples written by models and
-            pipelines to cover what your real data lacks. Generating it at scale is the work we have specialised in for years. We have produced more than 100
+            Generating training data at scale is the work we have specialised in for years. We have produced more than 100
             billion tokens for client projects, and our clients have trained state-of-the-art models on it.
           </p>
           <p class="sh-in d1">
@@ -1335,18 +1330,15 @@ const schema = serviceNodes({
 
   <!-- ═══ QUESTIONS ══════════════════════════════════════════════ -->
   <section class="band band-tint" id="faq">
-    <div class="shell faq-in">
-      <h2 class="h2 rv" data-rv style="--rv-delay:80ms">What buyers ask us first.</h2>
-      <div class="faq rv" data-rv style="--rv-delay:160ms">
+    <div class="shell">
+      <h2 class="h2 rv" data-rv style="--rv-delay:80ms">What buyers ask us?</h2>
+      <div class="qa">
         {
-          faqs.map((f) => (
-            <details data-faq>
-              <summary>
-                {f.q}
-                <span class="plus" aria-hidden="true"></span>
-              </summary>
+          faqs.map((f, i) => (
+            <div class="qa-item rv" data-rv style={`--rv-delay:${(i % 2) * 80}ms`}>
+              <h3>{f.q}</h3>
               <p>{f.a}</p>
-            </details>
+            </div>
           ))
         }
       </div>
@@ -1835,11 +1827,6 @@ const schema = serviceNodes({
   })();
 </script>
 
-<script>
-  import { initFaq } from '@/scripts/faq';
-
-  initFaq();
-</script>
 
 <style>
   /* ── Shared bits ───────────────────────────────────────────── */
@@ -3915,79 +3902,36 @@ const schema = serviceNodes({
     }
   }
 
-  /* ══ QUESTIONS ═══════════════════════════════════════════════ */
-  .faq-in {
+  /* ══ QUESTIONS, all open ═════════════════════════════════════
+     Two columns of question and answer under rules, as on the
+     guardrails page (Pranav, 2026-12-20). */
+  .qa {
     display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-    gap: 28px clamp(36px, 5vw, 72px);
-    align-items: start;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(36px, 5vw, 72px);
+    margin-top: 40px;
   }
-  .faq details {
-    border-top: 1px solid var(--line);
+  .qa-item {
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--line-2);
   }
-  .faq details:last-child {
-    border-bottom: 1px solid var(--line);
-  }
-  .faq summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-block: 20px;
-    cursor: pointer;
-    list-style: none;
+  .qa-item h3 {
     font-family: var(--hero-serif);
     font-size: 19.8px;
+    font-weight: 400;
     line-height: 1.3;
     letter-spacing: -0.012em;
-    transition: color 300ms var(--ease);
   }
-  .faq summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq summary:hover {
-    color: var(--indigo-700);
-  }
-  .plus {
-    position: relative;
-    flex: none;
-    width: 14px;
-    height: 14px;
-    transition: transform 400ms var(--ease);
-  }
-  .plus::before,
-  .plus::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 6.5px;
-    width: 14px;
-    height: 1.2px;
-    background: currentColor;
-  }
-  .plus::after {
-    transform: rotate(90deg);
-  }
-  .faq details[open]:not(.is-closing) .plus {
-    transform: rotate(45deg);
-  }
-  .faq details p {
-    max-width: 62ch;
-    padding-bottom: 22px;
-    font-size: 14.4px;
-    line-height: 1.74;
+  .qa-item p {
+    margin-top: 10px;
+    max-width: 58ch;
+    font-size: 13.95px;
+    line-height: 1.72;
     color: var(--ink-3);
-    animation: answer-in 500ms var(--ease) both;
+    text-wrap: pretty;
   }
-  @keyframes answer-in {
-    from {
-      opacity: 0;
-      filter: blur(6px);
-      transform: translateY(8px);
-    }
-  }
-  @media (max-width: 860px) {
-    .faq-in {
+  @media (max-width: 800px) {
+    .qa {
       grid-template-columns: minmax(0, 1fr);
     }
   }

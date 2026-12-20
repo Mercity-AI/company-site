@@ -1,7 +1,8 @@
 ---
 /**
- * A single post or research log on the V2 shell: header, body, tags,
- * then a strip of related entries. The page renders the markdown and
+ * A single post or research log on the V2 shell: header, body, FAQ,
+ * then a strip of related entries. Tags stay in the meta and JSON-LD
+ * only; the visible tag strip was cut (Pranav, 2026-12-20). The page renders the markdown and
  * passes it through the slot; this component owns everything around it.
  */
 import type { CollectionEntry } from 'astro:content';
@@ -21,7 +22,7 @@ interface Props {
 }
 
 const { entry, backHref, section, more = [] }: Props = Astro.props;
-const { title, summary, category, publishedAt, updatedAt, authors, tags, image } = entry.data;
+const { title, summary, category, publishedAt, updatedAt, authors, image } = entry.data;
 const body = entry.body ?? '';
 /* The same questions the page's FAQPage JSON-LD carries, shown to readers. */
 const faqs = entry.data.jsonld?.faq ?? [];
@@ -83,16 +84,6 @@ const showCover = Boolean(
 
   <Faq faqs={faqs} variant="article" />
 
-  {
-    tags.length > 0 && (
-      <div class="shell art-tags">
-        <span class="art-tags-h">Tagged</span>
-        {tags.map((t) => (
-          <span class="art-tag">{t}</span>
-        ))}
-      </div>
-    )
-  }
 </article>
 
 {
@@ -101,9 +92,9 @@ const showCover = Boolean(
       <div class="shell">
         <div class="more-head">
           <div>
-            <span class="eyebrow rv" data-rv>
-              More from {section}
-            </span>
+            <p class="more-title rv" data-rv>
+              More from {section.toLowerCase()}
+            </p>
           </div>
           <a class="wipe rv" data-rv style="--rv-delay:80ms" href={backHref}>
             <span class="wipe-fill" />
@@ -151,8 +142,7 @@ const showCover = Boolean(
 <style>
   /* The reading measure. Header and body share it so the rules line up. */
   .art-head,
-  .art-body,
-  .art-tags {
+  .art-body {
     max-width: calc(744px + 2 * 18.59px);
   }
   .art-head {
@@ -240,27 +230,18 @@ const showCover = Boolean(
     padding-bottom: clamp(50.4px, 6vw, 79.2px);
   }
 
-  .art-tags {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 7.2px;
-    padding-bottom: clamp(50.4px, 6vw, 79.2px);
-    font-family: var(--mono);
-    font-size: 9.9px;
-  }
-  .art-tags-h {
-    margin-right: 7.2px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--n-400);
-  }
-  .art-tag {
-    padding: 4.5px 9px;
-    border: 1px solid var(--line-2);
-    color: var(--ink-2);
-  }
 
+  /* Sized like a section heading but not marked up as one, so the
+     page's outline stays the article's own (Pranav, 2026-12-20). */
+  .more-title {
+    margin: 0;
+    font-family: var(--hero-serif);
+    font-size: clamp(27px, 3.2vw, 38px);
+    font-weight: 400;
+    line-height: 1.14;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
   .more-head {
     display: flex;
     align-items: flex-end;

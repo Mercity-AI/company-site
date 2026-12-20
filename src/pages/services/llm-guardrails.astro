@@ -235,22 +235,36 @@ const cases = [
 const faqs = [
   {
     q: 'What is an LLM guardrail?',
-    a: 'An LLM guardrail is a check that runs around a language model and makes sure it only acts on what it should, and that what it sends back is correct and safe. It can block a prompt injection, redact personal data, stop a reply that breaks your policy, or hold a risky tool call for a person to approve.',
+    a: 'A check around a language model that makes sure it only acts on what it should and that what it sends back is correct and safe. We build them to your policy: they block prompt injection, redact personal data, stop replies that break your rules and hold risky tool calls for a person to approve.',
   },
   {
     q: 'What are the types of AI guardrails?',
-    a: 'We group them by where they act. Input guardrails screen prompts for injection and personal data. Model guardrails train your policy into the model and watch its activations. Output guardrails check replies for policy, grounding and leaks. Action guardrails limit which tools the agent can use and when a person signs off.',
+    a: 'We build four, by where they act. Input checks screen prompts for injection and personal data. Model guardrails train your policy into the model and watch its activations. Output checks catch replies that break policy, go beyond your sources or leak data. Action limits set which tools the agent can use and when a person signs off.',
   },
   {
     q: 'Do local LLMs have guardrails?',
-    a: 'Only what their makers trained in. Open-weight models usually ship with general safety training, but running one yourself means there is no provider filter around it and nothing that knows your policy. Input, output and action checks are yours to add, and a model you run locally is one you can train your policy into.',
+    a: 'Only the general safety training their makers ship. A model you run yourself has no provider filter around it and nothing that knows your policy. We add the input, output and action checks, and because you have the weights, we can train your policy into the model itself.',
   },
-  { q: 'We already use a guardrail API. Why this?', a: 'Generic filters miss your policy, your tools and your data. We cover what they miss.' },
-  { q: 'Will guardrails make the product worse?', a: 'We measure false refusals alongside violations and tune both to your limits.' },
-  { q: 'How much latency does it add?', a: 'Milliseconds for most checks. Heavy checks run only on high-risk paths.' },
-  { q: 'Do you need our model or our data?', a: 'No. We work around API models, and can work inside your cloud.' },
-  { q: 'Can you guarantee nothing gets through?', a: 'No one honestly can. We give you the measured rate, per category, and monitor it.' },
-  { q: 'What happens after launch?', a: 'You own it and we train your team, or we keep it current.' },
+  {
+    q: 'We already use a guardrail API. Why this?',
+    a: 'A generic filter does not know your policy, your tools or your data. We build the checks for those and run them alongside the API you already use.',
+  },
+  {
+    q: 'Will guardrails make the product worse?',
+    a: 'We measure false refusals as closely as violations and tune both to limits you set, so the guardrails stop what they should and let good requests through.',
+  },
+  {
+    q: 'How much latency does it add?',
+    a: 'As little as we can make it, usually milliseconds. Heavy checks run only on high-risk paths, and in client work latency often comes in below the figures in our published research. A larger model inside a check adds more, so we measure it on your traffic and agree the budget with you before launch.',
+  },
+  {
+    q: 'Can you guarantee nothing gets through?',
+    a: 'No one can. We give you the measured rate for each category of attack, monitor it in production and fix what gets through.',
+  },
+  {
+    q: 'What happens after launch?',
+    a: 'You own the guardrails, and we stay on to run them with you. We monitor live traffic, retest when your product, policy or model changes, and update the checks as new attacks appear. If you would rather run them in-house, we train your team.',
+  },
 ];
 
 const description =
@@ -317,8 +331,7 @@ const schema = serviceNodes({
           <div class="sh-text">
             <h1 class="sh-in">We build guardrails for your complex AI pipelines</h1>
             <p class="sh-in d1">
-              An LLM guardrail is a check that makes sure an AI agent only acts on what it should, and that what it sends
-              back is correct and safe. We build that control layer between your model and everything it touches: customers, money, regulated data
+              We build the control layer between your model and everything it touches: customers, money, regulated data
               and live systems. Every guardrail is written to your policy, attacked before launch, and delivered with the
               evidence your security review asks for.
             </p>
@@ -848,7 +861,7 @@ const schema = serviceNodes({
   <section class="band band-tint wash" id="faq">
     <canvas class="wash-bg" data-backdrop="grWash" data-seed="1162" data-dpr="0.5" aria-hidden="true"></canvas>
     <div class="shell">
-      <h2 class="h2 rv" data-rv style="--rv-delay:80ms">What buyers ask us first.</h2>
+      <h2 class="h2 rv" data-rv style="--rv-delay:80ms">What buyers ask us?</h2>
       <div class="qa">
         {
           faqs.map((f, i) => (

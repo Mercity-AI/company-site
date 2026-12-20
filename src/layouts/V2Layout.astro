@@ -469,14 +469,16 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
           </div>
           <div class="v2-foot-col">
             <span class="v2-foot-h">Site</span>
-            <a href="/">Home</a>
-            <a href="/services/synthetic-data/">Services</a>
-            <a href="/research/">Research</a>
-            <a href="/blog/">Blog</a>
-            <a href="/open-source/simula/">Open source</a>
-            <a href="/about/">About</a>
-            <a href="/contact/">Contact</a>
-            <a href="https://www.linkedin.com/company/mercity-ai/jobs/" target="_blank" rel="noopener noreferrer">Careers</a>
+            <div class="v2-foot-links">
+              <a href="/">Home</a>
+              <a href="/services/synthetic-data/">Services</a>
+              <a href="/research/">Research</a>
+              <a href="/blog/">Blog</a>
+              <a href="/open-source/simula/">Open source</a>
+              <a href="/about/">About</a>
+              <a href="/contact/">Contact</a>
+              <a href="https://www.linkedin.com/company/mercity-ai/jobs/" target="_blank" rel="noopener noreferrer">Careers</a>
+            </div>
           </div>
           <div class="v2-foot-col">
             <span class="v2-foot-h">Connect</span>
@@ -902,6 +904,14 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
         text-transform: uppercase;
         color: var(--ink);
       }
+      /* Site: eight links as two columns of four (Pranav, 2026-12-20). */
+      .v2-foot-links {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        grid-template-rows: repeat(4, auto);
+        grid-auto-flow: column;
+        gap: 9.9px 36px;
+      }
       .v2-foot-col a {
         font-size: 12.15px;
         color: var(--ink-3);
@@ -936,7 +946,8 @@ const current = (href: string) => (root(href) === section ? 'page' : undefined);
         .v2-foot-in {
           grid-template-columns: 1fr 1fr;
         }
-        .v2-foot-brand {
+        .v2-foot-brand,
+        .v2-foot-col:has(.v2-foot-links) {
           grid-column: 1 / -1;
         }
       }

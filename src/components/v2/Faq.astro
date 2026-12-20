@@ -4,22 +4,23 @@
  * FAQPage JSON-LD, so the markup only describes what readers can see
  * (Google: "Don't mark up content that is not visible to readers").
  *
- * Uses the service pages' accordion (native <details data-faq>, animated
- * by src/scripts/faq.ts). Every item starts open: the answers are the
- * point, and nothing should need a click to be read or quoted.
- *
- *   variant="band"     its own section, for the home and Simula pages
- *   variant="article"  at the foot of a post or log, inside the measure
+ *   variant="band"     its own section (Simula): every answer open in two
+ *                      columns under rules, the guardrails page's layout
+ *                      (Pranav, 2026-12-20). No eyebrow; the heading holds
+ *                      one line from 720px up.
+ *   variant="article"  at the foot of a post or log, inside the measure:
+ *                      an accordion on native <details data-faq>, animated
+ *                      by src/scripts/faq.ts, every item closed at first.
+ *                      The answers stay in the HTML, so crawlers read them.
  */
 interface Props {
   faqs: { q: string; a: string }[];
   variant?: 'band' | 'article';
-  eyebrow?: string;
   title?: string;
   tint?: boolean;
 }
 
-const { faqs, variant = 'band', eyebrow = 'Questions', title = 'Questions people ask.', tint = false } = Astro.props;
+const { faqs, variant = 'band', title = 'Questions people ask.', tint = false } = Astro.props;
 ---
 
 {
@@ -29,7 +30,7 @@ const { faqs, variant = 'band', eyebrow = 'Questions', title = 'Questions people
         <h2 id="questions-h">Questions</h2>
         <div class="qs">
           {faqs.map((f) => (
-            <details data-faq open>
+            <details data-faq>
               <summary>
                 {f.q}
                 <i aria-hidden="true" />
@@ -42,21 +43,15 @@ const { faqs, variant = 'band', eyebrow = 'Questions', title = 'Questions people
     ) : (
       <section class:list={['band', 'faq', { 'band-tint': tint }]} id="faq" aria-labelledby="faq-h">
         <div class="shell">
-          <span class="eyebrow rv" data-rv>
-            {eyebrow}
-          </span>
-          <h2 class="h2 rv" data-rv style="--rv-delay:80ms" id="faq-h">
+          <h2 class="h2 faq-h rv" data-rv id="faq-h">
             {title}
           </h2>
-          <div class="qs rv" data-rv style="--rv-delay:160ms">
-            {faqs.map((f) => (
-              <details data-faq open>
-                <summary>
-                  {f.q}
-                  <i aria-hidden="true" />
-                </summary>
+          <div class="qa">
+            {faqs.map((f, i) => (
+              <div class="qa-item rv" data-rv style={`--rv-delay:${(i % 2) * 80}ms`}>
+                <h3>{f.q}</h3>
                 <p>{f.a}</p>
-              </details>
+              </div>
             ))}
           </div>
         </div>
@@ -70,9 +65,20 @@ const { faqs, variant = 'band', eyebrow = 'Questions', title = 'Questions people
 </script>
 
 <style>
+  .faq-h {
+    margin-top: 0;
+    max-width: none;
+  }
+  @media (min-width: 720px) {
+    .faq-h {
+      white-space: nowrap;
+    }
+  }
+  /* Sits right under the article body, which already ends on its own
+     bottom padding; this closes the article before the related band. */
   .faq-article {
     max-width: calc(744px + 2 * 18.59px);
-    padding-top: clamp(28px, 3.5vw, 44px);
+    padding-bottom: clamp(50.4px, 6vw, 79.2px);
   }
   .faq-article h2 {
     margin: 0;
@@ -81,6 +87,37 @@ const { faqs, variant = 'band', eyebrow = 'Questions', title = 'Questions people
     font-weight: 400;
     line-height: 1.2;
     letter-spacing: -0.014em;
+  }
+  .qa {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(36px, 5vw, 72px);
+    margin-top: 40px;
+  }
+  .qa-item {
+    padding: 22px 0 24px;
+    border-top: 1px solid var(--line-2);
+  }
+  .qa-item h3 {
+    margin: 0;
+    font-family: var(--hero-serif);
+    font-size: 19.8px;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: -0.012em;
+  }
+  .qa-item p {
+    margin: 10px 0 0;
+    max-width: 58ch;
+    font-size: 13.95px;
+    line-height: 1.72;
+    color: var(--ink-3);
+    text-wrap: pretty;
+  }
+  @media (max-width: 800px) {
+    .qa {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   .qs {
     margin: 32px 0 0;
