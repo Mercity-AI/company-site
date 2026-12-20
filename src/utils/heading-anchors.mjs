@@ -9,8 +9,9 @@
  * - Inside an article body (.art-body), each h2 and h3 also gets a small
  *   link after its text that copies the section's URL (see Article.astro
  *   for the click handler and v2-article.css for the look).
- * - An article body of more than CONTENTS_MIN_WORDS words with at least
- *   three h2s opens with a short contents list.
+ * - An article with at least CONTENTS_MIN_H2 h2s gets a contents list right
+ *   under its author and date row. It shows only below 1280px, where the
+ *   contents rail in the margin (TocRail.astro) is hidden.
  *
  * Pages copied from public/ (the design lab, figure embeds) are skipped.
  */
@@ -19,7 +20,7 @@ import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const CONTENTS_MIN_WORDS = 2000;
+export const CONTENTS_MIN_H2 = 2;
 
 const HEADING = /<h([23])(\s[^>]*)?>([\s\S]*?)<\/h\1>/g;
 
@@ -106,18 +107,14 @@ export function addHeadingAnchors(html) {
 
   let out = before + main + after;
 
-  if (body && contents.length >= 3) {
-    const words = textOf(html.slice(body.start, body.end)).split(' ').filter(Boolean).length;
-    if (words > CONTENTS_MIN_WORDS) {
+  if (body && contents.length >= CONTENTS_MIN_H2) {
+    const meta = out.search(/<div class="art-meta[\s"]/);
+    if (meta !== -1) {
       const items = contents.map((c) => `<li><a href="#${c.id}">${escapeHtml(c.text)}</a></li>`).join('');
       const nav = `<nav class="art-toc" aria-label="Contents"><p class="art-toc-h">Contents</p><ol>${items}</ol></nav>`;
-      // After the opening paragraph when the body starts with one, so the
-      // answer-first opening stays the first thing read; else at the top.
-      const open = out.search(/<div class="shell art-body[^"]*"[^>]*>/);
-      let insertAt = out.indexOf('>', open) + 1;
-      const firstP = out.indexOf('</p>', insertAt);
-      const firstH = out.slice(insertAt).search(/<h2[\s>]/);
-      if (firstP !== -1 && (firstH === -1 || firstP < insertAt + firstH)) insertAt = firstP + 4;
+      // Straight after the author, date and read-time row (Pranav,
+      // 2026-12-20). The row holds spans only, so its first </div> ends it.
+      const insertAt = out.indexOf('</div>', meta) + '</div>'.length;
       out = out.slice(0, insertAt) + nav + out.slice(insertAt);
     }
   }

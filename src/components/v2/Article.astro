@@ -8,6 +8,7 @@
 import type { CollectionEntry } from 'astro:content';
 import EntryRow from '@/components/v2/EntryRow.astro';
 import Faq from '@/components/v2/Faq.astro';
+import TocRail from '@/components/v2/TocRail.astro';
 import { estimateReadingTime, formatDate } from '@/utils/blog';
 import type { EntryRowData } from '@/utils/blog';
 import 'katex/dist/katex.min.css';
@@ -22,7 +23,7 @@ interface Props {
 }
 
 const { entry, backHref, section, more = [] }: Props = Astro.props;
-const { title, summary, category, publishedAt, updatedAt, authors, image } = entry.data;
+const { title, summary, publishedAt, updatedAt, authors, image } = entry.data;
 const body = entry.body ?? '';
 /* The same questions the page's FAQPage JSON-LD carries, shown to readers. */
 const faqs = entry.data.jsonld?.faq ?? [];
@@ -40,15 +41,9 @@ const showCover = Boolean(
 
 <article class="art">
   <header class="shell art-head">
-    <a class="art-back rv" data-rv href={backHref}>
-      <span aria-hidden="true">←</span>
-      {section}
-    </a>
-    {/* Temporarily hide the redundant category eyebrow on research pages. */}
-    {section !== 'Research' && (
-      <span class="eyebrow rv" data-rv style="--rv-delay:60ms">{category}</span>
-    )}
-    <h1 class="rv" data-rv style="--rv-delay:120ms">{title}</h1>
+    {/* No back link and no category eyebrow (Pranav, 2026-12-20): the
+        nav marks the section, and the page opens on its title. */}
+    <h1 class="rv" data-rv>{title}</h1>
     <p class="art-lede rv" data-rv style="--rv-delay:180ms">{summary}</p>
     <div class="art-meta rv" data-rv style="--rv-delay:240ms">
       <span class="art-authors">
@@ -83,6 +78,9 @@ const showCover = Boolean(
   </div>
 
   <Faq faqs={faqs} variant="article" />
+
+  <!-- Contents rail in the left margin, from 1280px up. -->
+  <TocRail />
 
 </article>
 
@@ -140,6 +138,11 @@ const showCover = Boolean(
 </script>
 
 <style>
+  /* The contents rail's track (TocRail) hangs off the article. */
+  .art {
+    position: relative;
+  }
+
   /* The reading measure. Header and body share it so the rules line up. */
   .art-head,
   .art-body {
@@ -148,30 +151,8 @@ const showCover = Boolean(
   .art-head {
     padding-top: clamp(39.6px, 4.5vw, 61.2px);
   }
-  .art-back {
-    display: inline-flex;
-    align-items: center;
-    gap: 7.2px;
-    margin-bottom: 36px;
-    font-family: var(--mono);
-    font-size: 9.9px;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--ink-3);
-    transition: color 300ms var(--ease);
-  }
-  .art-back span {
-    transition: transform 400ms var(--ease);
-  }
-  .art-back:hover {
-    color: var(--ink);
-  }
-  .art-back:hover span {
-    transform: translateX(-4px);
-  }
   .art-head h1 {
-    margin-top: 14.4px;
+    margin-top: 0;
     font-family: var(--hero-serif);
     font-size: clamp(30px, 4vw, 46.8px);
     font-weight: 400;

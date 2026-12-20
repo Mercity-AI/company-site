@@ -116,7 +116,7 @@ past 900px. Below 480px the CTA hides too and "Contact us" lives in the
 sheet.
 
 **Footer** — three columns (brand, Site, Connect) over a copyright/legal
-strip.
+strip. Site's eight links sit as two columns of four (2026-12-20).
 
 **Hero** — exactly one viewport. `min-height: calc(100vh - var(--nav-h))`,
 declared again in `svh` so mobile does not count the URL bar, with the content
@@ -151,14 +151,32 @@ motion, built from three components in `src/components/v2/`:
   follows a wrapped title, plus a mono "Read →" that slides in. Rows draw
   their own top rule; `:last-child` closes with a bottom rule. Below 900px
   the meta goes inline above the title; below 560px the thumbnail hides.
-- **`Article`** — post header (back link, category eyebrow, h1, summary
-  as lede, author/date/read-time rule row), the body in `.v2-prose`, a tag
-  strip, then a tinted "More from …" band of `EntryRow`s with a `.wipe`
-  link back to the listing. The cover image shows in the header **only
+- **`Article`** — post header (h1, summary as lede, author/date/read-time
+  rule row; the back link, category eyebrow and visible tag strip were cut
+  on 2026-12-20, tags stay in the meta and JSON-LD), the body in
+  `.v2-prose`, the post's FAQ (`Faq` `variant="article"`: collapsed
+  `<details>`, from the `jsonld.faq` frontmatter), then a tinted band whose
+  title "More from blog/research" is a large serif line, not a heading,
+  with `EntryRow`s and a `.wipe` link back to the listing. The cover image shows in the header **only
   when the body does not already contain it** (`body.includes(image)`,
   or a plot spec with the same file stem, e.g. `fig01_x.json` for
   `fig01_x.png`): the research logs open with their cover figure, most
   blog posts don't.
+- **`TocRail`** — the contents rail in the left margin of every post and
+  log, from 1280px up (Pranav, 2026-12-20, after labs.baseten.co's "On this
+  page"; three other designs were tried and dropped). H2s on a dashed line
+  with a square each, the current section's H3s unfolded under its H2;
+  read squares go dark, a black bar slides between the current heading
+  and the next, and the current heading and its H2 are 5% larger. No
+  title entry, no header, no indigo; at most 88% of the margin. Clicking
+  a heading marks it at once and keeps it until the reader scrolls. It is
+  pinned the way the layout pins things (sticky + `data-vsticky` in a
+  track down the article) and updates on `v2scroll`: positioning it from
+  scroll events lags the layout's eased scroll and stutters. Centred, and
+  the track ends that same gap above the article, so it leaves with the
+  page as the "More from" band enters. Below 1280px the contents box
+  (`heading-anchors.mjs`, any article with two or more H2s) sits under
+  the author/date row instead; from 1280px it is hidden.
 
 `/research` opens with **Papers** (arXiv papers, above the logs), then
 the logs under a "Research logs" heading: the newest as a two-column card
@@ -509,8 +527,9 @@ perplexity-vs-MMLU verdicts) → the trade-off chart (dark, "You approve the tra
 anything ships") → methods, framed as when we use each → a
 before/after table of six situations with its ask (moved below
 methods on 2026-10-18; the FAQ went white so tinted bands still
-alternate) → FAQ as a dropdown accordion (native `<details>`, one
-open at a time, Harsh's request) → closer.
+alternate) → FAQ (was a dropdown accordion at Harsh's request; since
+2026-12-20 every answer is open in two columns, the guardrails page's
+layout, as on synthetic data and Simula) → closer.
 
 Unconfirmed commercial claims, check with Harsh or Pranav before
 launch: the baseline as the first step of every engagement (the
@@ -592,19 +611,16 @@ frontmatter block (README, *Structured data*): an abstract, topics, keywords,
 citations and an FAQ. Pranav's rule (2026-11-27): the FAQ's last question is
 always "How can Mercity help with <the post's task>?", answered in 2 to 4
 sentences that say Mercity has done this work in the open and for clients
-in production, without client names or invented numbers. Home, Simula and the
+in production, without client names or invented numbers. Simula and the
 service pages carry FAQs too, written in their page files and restating only
-what the page shows.
+what the page shows. The home page has none, on the page or in its JSON-LD
+(Pranav, 2026-12-20).
 
-The post FAQs are in the JSON-LD only, not on the page. Pranav asked for
-more in the JSON-LD than the page shows, for AEO/GEO (2026-11-27). Google's
-structured data policy says "Don't mark up content that is not visible to
-readers of the page"; the stated consequence is a manual action that costs
-the page its rich-result eligibility, not its ranking. Search Central's
-changelog (read 2026-11-27, not the FAQ guide itself) says FAQ rich results
-stopped showing on 2026-05-07. Rendering the FAQ at the foot of `Article`
-from the same frontmatter would close the gap. `pnpm test` (after `pnpm build`) fails
-a post without the block.
+Every FAQ in the JSON-LD is shown on its page (PR #21, 2026-12): posts and
+logs at the foot of `Article`, Simula and the services as two-column open
+grids. Service FAQs answer as the service, for buyers (Pranav,
+2026-12-20). `pnpm test` (after `pnpm build`) fails a post without the
+block, and a page whose JSON-LD FAQ is not on the page.
 
 ## Contact (`/contact`)
 

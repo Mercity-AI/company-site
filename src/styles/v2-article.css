@@ -109,15 +109,21 @@
     opacity: 0.5;
   }
 }
-/* Contents list at the top of long articles (heading-anchors.mjs). */
-.v2-prose .art-toc {
-  margin: 0 0 2.2em;
+/* Contents list under the author and date row (heading-anchors.mjs).
+   Only below 1280px: from there the rail in the margin (TocRail.astro)
+   does this job. */
+.art-toc {
+  margin: 28px 0 0;
   padding: 18px 22px;
   border: 1px solid var(--n-200);
-  border-radius: 8px;
   background: var(--n-50);
 }
-.v2-prose .art-toc-h {
+@media (min-width: 1280px) {
+  .art-toc {
+    display: none;
+  }
+}
+.art-toc-h {
   margin: 0 0 0.6em;
   font-family: var(--mono);
   font-size: 12px;
@@ -125,20 +131,20 @@
   text-transform: uppercase;
   color: var(--n-500);
 }
-.v2-prose .art-toc ol {
+.art-toc ol {
   margin: 0;
   padding-left: 1.3em;
   font-size: 15.5px;
   line-height: 1.5;
 }
-.v2-prose .art-toc li {
+.art-toc li {
   margin: 0.25em 0;
 }
-.v2-prose .art-toc a {
+.art-toc a {
   color: var(--n-700);
   text-decoration: none;
 }
-.v2-prose .art-toc a:hover {
+.art-toc a:hover {
   color: var(--indigo-600);
   text-decoration: underline;
 }
