@@ -1,6 +1,7 @@
 ---
 title: How to Build an LLM-Based Resume Analyzer
 slug: build-an-llm-based-resume-analyzer
+metaDescription: 'How to build an LLM-based resume analyzer that improves on old ATS systems, with an open-source solution you can run and adapt.'
 publishedAt: '2025-05-22'
 createdAt: '2025-04-30'
 updatedAt: '2025-07-26'

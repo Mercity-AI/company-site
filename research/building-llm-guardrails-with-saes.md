@@ -1,6 +1,7 @@
 ---
 title: Building LLM Guardrails with SAEs
 slug: building-llm-guardrails-with-saes
+metaDescription: 'Can sparse autoencoders replace a topic classifier in an LLM guardrail? We read topics from model activations instead of running a second model.'
 publishedAt: '2026-07-07'
 summary: >-
   We wanted to test whether sparse autoencoders can replace a dedicated topic

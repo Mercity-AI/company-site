@@ -108,7 +108,9 @@ test('every built page has one valid JSON-LD graph', { skip: !built && 'no dist/
       if (url.startsWith('https://mercity.ai')) assert.fail(`${where}: ${path} uses the bare host: ${url}`);
     }
 
-    // The page node's URL is the canonical URL.
+    // The page node's URL is the canonical URL. A noindex page (the 404)
+    // carries no canonical, since it asks not to be indexed.
+    if (/<meta name="robots" content="noindex/.test(html)) continue;
     const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
     const page = graph.find((n) => types(n).some((t) => /Page$/.test(t)));
     assert.equal(page.url, canonical, `${where}: page url differs from canonical`);
@@ -116,7 +118,7 @@ test('every built page has one valid JSON-LD graph', { skip: !built && 'no dist/
   }
 });
 
-test('posts and logs carry an article with their jsonld block; services, home and Simula an FAQ', { skip: !built && 'no dist/; run pnpm build first' }, () => {
+test('posts and logs carry an article with their jsonld block; services and Simula an FAQ', { skip: !built && 'no dist/; run pnpm build first' }, () => {
   const read = (p) => graphOf(readFileSync(join(DIST, p), 'utf8'))[0]['@graph'];
   const dirs = (p) => (existsSync(join(DIST, p)) ? readdirSync(join(DIST, p)) : []);
 
@@ -144,7 +146,10 @@ test('posts and logs carry an article with their jsonld block; services, home an
     if (!existsSync(join(DIST, f))) continue;
     articleChecks(f, 'TechArticle');
   }
-  for (const f of ['index.html', join('open-source', 'simula', 'index.html')]) {
+  // The home page has no FAQ (Pranav, 2026-12-20), so none in its JSON-LD.
+  assert.ok(!read('index.html').some((n) => types(n).includes('FAQPage')), 'index.html: unexpected FAQ');
+  {
+    const f = join('open-source', 'simula', 'index.html');
     const faq = read(f).find((n) => types(n).includes('FAQPage'));
     assert.ok(faq && faq.mainEntity.length > 0, `${f}: no FAQ questions`);
   }

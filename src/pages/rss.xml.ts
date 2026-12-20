@@ -1,7 +1,10 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { getPostUrl, getResearchUrl, sortPostsByPublishedDate } from '@/utils/blog';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/utils/seo';
+import { SITE_NAME, SITE_URL } from '@/utils/seo';
+
+const FEED_DESCRIPTION =
+  'Research logs and guides from Mercity on synthetic data generation, LLM guardrails and security, model optimization and applied AI.';
 
 export async function GET(context: { site: URL | undefined }) {
   const posts = await getCollection('posts');
@@ -14,7 +17,7 @@ export async function GET(context: { site: URL | undefined }) {
 
   return rss({
     title: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    description: FEED_DESCRIPTION,
     site: context.site ?? SITE_URL,
     items: items.map((item) => ({
       title: item.data.title,

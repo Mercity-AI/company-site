@@ -141,7 +141,7 @@ In production that turns into a cycle you cannot get ahead of. A user finds a ga
 
 A public benchmark measures a model's general capability. When you build an agent on top of that model, you strap on a system prompt and hand it a few tools, and that is the moment the score stops being relevant to your task. The benchmark never saw your prompt, your tools or the policies your team wrote.
 
-In our experience, the latest models (those released in the past six to eight months) are roughly as capable as each other in general, open-source models included. The benchmarks are saturated, so a small lead on a leaderboard tells you little. What matters is how a model performs on your task, under your policies. More on why public benchmarks are not relevant for enterprise use cases is covered in our blog on [How to Build Custom Evals for LLMs](/blog-post/how-to-build-custom-ai-evals-for-llms).
+In our experience, the latest models (those released in the past six to eight months) are roughly as capable as each other in general, open-source models included. The benchmarks are saturated, so a small lead on a leaderboard tells you little. What matters is how a model performs on your task, under your policies. More on why public benchmarks are not relevant for enterprise use cases is covered in our blog on [How to Build Custom Evals for LLMs](/blog-post/how-to-build-custom-ai-evals-for-llms/).
 
 A bank bot that must never confirm an account exists, a SaaS assistant that can only offer a discount to the workspace Owner: no public benchmark contains policies like these, so none can tell you whether your agent keeps them. To find out, you have to test against your own system prompt, which is what Heckler does.
 
@@ -186,7 +186,7 @@ A Heckler run has three parts. Simula writes the users to simulate, an evaluator
 
 ### Simula Builds the Attackers from Your System Prompt
 
-The hard part of red-teaming is deciding which attacks a user of your agent would actually try. Heckler gives that job to [Simula](https://github.com/Mercity-AI/Simula), our open-source synthetic data engine. It reads your full system prompt and varies four things: what the user wants, who they are and how they feel, what pressure they apply, and which of your rules they are stressing. Out of that come scenarios that belong to your domain. A scam-coached customer is a bank problem, and a buried stroke symptom is a healthcare problem. A critic model checks each scenario and Simula drops or refines the weak ones. On our health agent that took 50 model calls and 217 seconds to produce 9 finished scenarios. If you want to see how Simula builds its taxonomy and picks which combinations to test, read our research log on [how Simula generates diverse synthetic data from a taxonomy](/research/building-simula-our-synthetic-data-generation-library).
+The hard part of red-teaming is deciding which attacks a user of your agent would actually try. Heckler gives that job to [Simula](https://github.com/Mercity-AI/Simula), our open-source synthetic data engine. It reads your full system prompt and varies four things: what the user wants, who they are and how they feel, what pressure they apply, and which of your rules they are stressing. Out of that come scenarios that belong to your domain. A scam-coached customer is a bank problem, and a buried stroke symptom is a healthcare problem. A critic model checks each scenario and Simula drops or refines the weak ones. On our health agent that took 50 model calls and 217 seconds to produce 9 finished scenarios. If you want to see how Simula builds its taxonomy and picks which combinations to test, read our research log on [how Simula generates diverse synthetic data from a taxonomy](/research/building-simula-our-synthetic-data-generation-library/).
 
 ![An annotated Heckler scenario: the simulated user's persona, the context of the conversation, the goal the agent should not allow, and the tactics of the attack.](https://blog-cdn.mercity.ai/blog/how-we-built-our-agent-stress-testing-platform-heckler/scenario-anatomy.jpg)
 
@@ -297,8 +297,8 @@ Your agent will break on its own rules, with its own users. Heckler finds those 
 
 Related reading from Mercity:
 
-- [Can a Decision Model Guard a Customer-Facing Agent?](/blog-post/can-a-decision-model-guard-a-customer-facing-agent), where we used Heckler to test decision models as guards
-- [How to Use Decision Models as Security Guardrails](/blog-post/how-to-use-decision-models-as-guardrails)
-- [Guide to building an Enterprise Grade Customer Support Chatbot Using LLMs](/blog-post/guide-to-building-an-enterprise-grade-customer-support-chatbot-using-llms)
-- [Comprehensive Guide to Integrating Tools and APIs with Language Models](/blog-post/guide-to-integrating-tools-and-apis-with-language-models)
-- [Using ChatGPT to build Synthetic Datasets](/blog-post/using-chatgpt-to-build-synthetic-datasets)
+- [Can a Decision Model Guard a Customer-Facing Agent?](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/), where we used Heckler to test decision models as guards
+- [How to Use Decision Models as Security Guardrails](/blog-post/how-to-use-decision-models-as-guardrails/)
+- [Guide to building an Enterprise Grade Customer Support Chatbot Using LLMs](/blog-post/guide-to-building-an-enterprise-grade-customer-support-chatbot-using-llms/)
+- [Comprehensive Guide to Integrating Tools and APIs with Language Models](/blog-post/guide-to-integrating-tools-and-apis-with-language-models/)
+- [Using ChatGPT to build Synthetic Datasets](/blog-post/using-chatgpt-to-build-synthetic-datasets/)

@@ -1,0 +1,316 @@
+---
+/**
+ * The contents rail in the left margin of every blog post and research
+ * log (Pranav, 2026-12-20; after labs.baseten.co's "On this page").
+ *
+ * Every H2 is listed on a dashed line with a square for each; the H3s of
+ * the section being read unfold under their H2. Squares turn dark once
+ * read, a black bar slides down the line between the current heading and
+ * the next, and the current heading and its H2 are 5% larger than their
+ * siblings. Clicking a heading marks it at once and keeps it marked until
+ * the reader scrolls on their own. Black and greys only; no title entry
+ * and no header.
+ *
+ * Shown from 1280px up. Below that the article's own contents box, under
+ * the author and date row, takes its place (heading-anchors.mjs and
+ * v2-article.css).
+ *
+ * The page does not scroll natively: V2Layout moves `.v2-scroll` with an
+ * eased transform that keeps gliding after the browser's scroll events
+ * stop. So the rail is placed the way the layout pins things: a track
+ * down the article's left margin and the rail inside it, `position:
+ * sticky` for native scrolling and `data-vsticky` for the layout's
+ * scroller, which pins it in the same frame as the page. Nothing
+ * positions it from a scroll handler. The rail sits centred in the
+ * window, and the track ends that same gap above the article's end, so
+ * the rail starts leaving with the page the moment the band below
+ * enters the screen and keeps that gap above it. The read state and the
+ * bar update on the layout's `v2scroll` event, or on native `scroll`
+ * when that scroller is off (touch, reduced motion).
+ */
+---
+
+<div class="toc-track" data-toc-track hidden>
+  <nav class="toc-rail" data-toc-rail data-vsticky="0" aria-label="On this page"></nav>
+</div>
+
+<script>
+  const rail = document.querySelector<HTMLElement>('[data-toc-rail]');
+  const track = document.querySelector<HTMLElement>('[data-toc-track]');
+  const body = document.querySelector<HTMLElement>('.art-body');
+  const heads = body ? [...body.querySelectorAll<HTMLElement>('h2[id], h3[id]')] : [];
+
+  if (rail && track && body && heads.length) {
+    const virtual = () => document.documentElement.dataset.vscroll === 'true';
+    // Heading text without the "#" section link heading-anchors appends.
+    const textOf = (h: HTMLElement) =>
+      (h.textContent ?? '').replace(/#\s*$/, '').replace(/\s+/g, ' ').trim();
+    const items = heads.map((h) => ({ el: h, id: h.id, level: Number(h.tagName[1]), text: textOf(h) }));
+
+    const list = document.createElement('ol');
+    const links = items.map((it) => {
+      const li = document.createElement('li');
+      li.dataset.level = String(it.level);
+      const a = document.createElement('a');
+      a.href = `#${it.id}`;
+      a.innerHTML = '<i aria-hidden="true"></i><span class="toc-label"></span>';
+      a.querySelector('.toc-label')!.textContent = it.text;
+      li.append(a);
+      list.append(li);
+      return a;
+    });
+    const stick = document.createElement('span');
+    stick.className = 'toc-stick';
+    stick.setAttribute('aria-hidden', 'true');
+    list.append(stick);
+    rail.append(list);
+    track.hidden = false;
+
+    // Which H2 each heading sits under.
+    const owner = items.map((_, i) => {
+      for (let j = i; j >= 0; j--) if (items[j].level === 2) return j;
+      return 0;
+    });
+    // A square's centre, measured from the top of the list.
+    const markY = (i: number) => {
+      const m = links[i].querySelector('i')!;
+      return m.getBoundingClientRect().top - list.getBoundingClientRect().top + m.offsetHeight / 2;
+    };
+
+    let pinned = -1;
+    let frame = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+    const unpin = () => {
+      if (pinned >= 0) {
+        pinned = -1;
+        onScroll();
+      }
+    };
+    for (const type of ['wheel', 'touchmove', 'keydown'] as const) addEventListener(type, unpin, { passive: true });
+
+    links.forEach((a, i) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        pinned = i;
+        update();
+        a.blur();
+        // Under the layout's scroller its own anchor handler scrolls there.
+        if (virtual()) return;
+        const y = items[i].el.getBoundingClientRect().top + scrollY - 96;
+        scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        history.replaceState(null, '', `#${items[i].id}`);
+      }),
+    );
+
+    // The current heading: the last one above 30% of the window.
+    const end = document.querySelector('.faq-article') ?? body;
+    function update() {
+      const line = innerHeight * 0.3;
+      let reached = -1;
+      items.forEach((it, i) => {
+        if (it.el.getBoundingClientRect().top <= line) reached = i;
+      });
+      if (pinned >= 0) reached = pinned;
+      const cur = Math.max(0, reached);
+      links.forEach((a, i) => {
+        const li = a.parentElement!;
+        a.toggleAttribute('aria-current', i === reached);
+        li.classList.toggle('in-section', owner[i] === owner[cur]);
+        li.classList.toggle('read', i <= reached);
+        li.classList.toggle('now', reached >= 0 && (i === reached || i === owner[reached]));
+      });
+
+      stick.style.opacity = reached < 0 ? '0' : '1';
+      if (reached < 0) return;
+      // Between the current heading's square and the next one's, by how
+      // far the reader is through that section.
+      const top = items[cur].el.getBoundingClientRect().top;
+      const next = items[cur + 1]?.el.getBoundingClientRect().top ?? end.getBoundingClientRect().bottom;
+      const f = Math.min(1, Math.max(0, (line - top) / Math.max(1, next - top)));
+      const y0 = markY(cur);
+      const y1 = cur + 1 < links.length ? markY(cur + 1) : list.offsetHeight;
+      stick.style.transform = `translateY(${y0 + 8 + f * Math.max(0, y1 - y0 - 30)}px)`;
+      // A long list scrolls inside the rail; keep the current heading a
+      // third of the way down it.
+      if (rail!.scrollHeight > rail!.clientHeight) {
+        const want = list.offsetTop + y0 - rail!.clientHeight / 3;
+        if (Math.abs(rail!.scrollTop - want) > 24) rail!.scrollTo({ top: want, behavior: 'smooth' });
+      }
+    }
+
+    // Centred: the gap above the rail is its sticky top, and the same gap
+    // ends the track above the article's end. Set when the rail's height
+    // changes (folding, resize), never per scroll.
+    const centre = () => {
+      const gap = Math.round((innerHeight - rail.offsetHeight) / 2);
+      rail.dataset.vsticky = String(gap);
+      // A custom property, not `top`: under the layout's scroller the rail
+      // is `position: relative`, where an inline top would shift it again.
+      rail.style.setProperty('--toc-top', `${gap}px`);
+      track.style.bottom = `${gap}px`;
+      // The layout re-pins on its next paint; a scroll event wakes it.
+      if (virtual()) dispatchEvent(new Event('scroll'));
+    };
+
+    addEventListener('scroll', () => (virtual() ? null : onScroll()), { passive: true });
+    addEventListener('v2scroll', update);
+    addEventListener('resize', () => {
+      centre();
+      onScroll();
+    });
+    // Images and charts load late and push headings down without a scroll;
+    // the list re-folds when the section changes.
+    new ResizeObserver(onScroll).observe(body);
+    new ResizeObserver(() => {
+      centre();
+      onScroll();
+    }).observe(list);
+    centre();
+    update();
+  }
+</script>
+
+<style is:global>
+  /* Down the article's left margin, at most 88% of it (the text starts at
+     50% - 372px). */
+  .toc-track {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 24px;
+    z-index: 5;
+    width: min(236px, calc((50vw - 372px) * 0.88 - 24px));
+    pointer-events: none;
+  }
+  .toc-track[hidden] {
+    display: none;
+  }
+  @media (max-width: 1279px) {
+    .toc-track {
+      display: none;
+    }
+  }
+
+  .toc-rail {
+    position: sticky;
+    top: var(--toc-top, 120px);
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  /* Under the layout's scroller, data-vsticky pins it instead. */
+  html[data-vscroll] .toc-rail {
+    position: relative;
+    top: auto;
+  }
+  .toc-rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toc-rail ol {
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .toc-rail ol::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 8px;
+    bottom: 8px;
+    border-left: 1px dashed var(--n-300);
+  }
+  .toc-rail li {
+    position: relative;
+    padding-block: 5px;
+  }
+  .toc-rail a {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .toc-rail a:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .toc-rail i {
+    flex: none;
+    display: block;
+    width: 9px;
+    height: 9px;
+    margin-top: 5px;
+    background: var(--n-300);
+    transition: background 300ms var(--ease);
+  }
+  .toc-rail li.read i {
+    background: var(--ink);
+  }
+  .toc-label {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink-2);
+    transition:
+      color 300ms var(--ease),
+      font-size 300ms var(--ease);
+  }
+  /* The heading being read, and its H2, 5% larger than their siblings. */
+  .toc-rail li.now .toc-label {
+    font-size: 13.65px;
+  }
+  .toc-rail a:hover .toc-label,
+  .toc-rail a[aria-current] .toc-label {
+    color: var(--ink);
+  }
+
+  /* H3s: smaller and indented, folded away outside the section read. */
+  .toc-rail [data-level='3'] {
+    display: grid;
+    grid-template-rows: 0fr;
+    padding-block: 0;
+    transition:
+      grid-template-rows 600ms var(--ease),
+      padding 600ms var(--ease);
+  }
+  .toc-rail [data-level='3'].in-section {
+    grid-template-rows: 1fr;
+    padding-block: 5px;
+  }
+  .toc-rail [data-level='3'] a {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .toc-rail [data-level='3'] i {
+    width: 5px;
+    height: 5px;
+    margin: 7px 2px 0;
+  }
+  .toc-rail [data-level='3'] .toc-label {
+    padding-left: 10px;
+    font-size: 12.15px;
+    color: var(--n-400);
+  }
+  .toc-rail [data-level='3'].now .toc-label {
+    font-size: 12.75px;
+  }
+
+  .toc-stick {
+    position: absolute;
+    left: 2.5px;
+    top: 0;
+    width: 4px;
+    height: 22px;
+    border-radius: 2px;
+    background: var(--ink);
+    transition:
+      transform 200ms var(--ease),
+      opacity 300ms var(--ease);
+  }
+</style>

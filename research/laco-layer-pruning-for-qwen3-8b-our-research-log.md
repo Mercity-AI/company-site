@@ -1,6 +1,7 @@
 ---
 title: 'LaCo Layer Pruning for Qwen3-8B: Our Research Log'
 slug: laco-layer-pruning-for-qwen3-8b-our-research-log
+metaDescription: 'LaCo layer pruning on Qwen3-8B: 36 layers cut to 30 (16.7% smaller) keeping 78-94% of reasoning scores, with a knowledge cliff at 22% compression.'
 publishedAt: '2026-03-11'
 summary: >-
   How we implemented LaCo layer pruning on Qwen3-8B-Base, compressing 36 layers

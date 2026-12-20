@@ -78,26 +78,26 @@ const description = `Mercity is a research-first firm founded in ${FOUNDED}. We 
 const schema = [
   {
     ...webPageNode({
-      path: '/about',
+      path: '/about/',
       name: 'About',
       description,
       type: 'AboutPage',
       about: { '@id': ORGANIZATION_ID },
       mainEntity: { '@id': ORGANIZATION_ID },
-      relatedLink: ['/research', '/blog', '/open-source/simula', GITHUB_URL],
+      relatedLink: ['/research/', '/blog/', '/open-source/simula/', GITHUB_URL],
       breadcrumb: true,
     }),
     // "Who writes here", as the same Person nodes the posts' bylines use.
     mentions: authors.map((a) => personNode(a.name)),
   },
-  breadcrumbNode('/about', [{ name: 'About' }]),
+  breadcrumbNode('/about/', [{ name: 'About' }]),
 ];
 ---
 
 <V2Layout
   title="About"
   description={description}
-  path="/about"
+  path="/about/"
   schema={schema}
 >
   <ListHead
@@ -187,7 +187,7 @@ const schema = [
           Tell us what you are building and where the pipeline is stuck. We will come back with a concrete next
           step.
         </p>
-        <a class="wipe" href="/contact">
+        <a class="wipe" href="/contact/">
           <span class="wipe-fill"></span>
           <span class="wipe-label">Start a conversation</span>
           <span class="wipe-label" aria-hidden="true">→</span>

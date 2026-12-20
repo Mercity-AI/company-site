@@ -173,9 +173,9 @@ This is where a decision model comes in. You write your rules as plain questions
 
 **From our testing:**
 
-- [Can a Decision Model Guard a Customer-Facing Agent?](/blog-post/can-a-decision-model-guard-a-customer-facing-agent), the study behind this guide: Jev, Clef and a reasoning model scored on 5,620 replies
+- [Can a Decision Model Guard a Customer-Facing Agent?](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/), the study behind this guide: Jev, Clef and a reasoning model scored on 5,620 replies
 - [Heckler](https://heckler.mercity.ai) and its [code on GitHub](https://github.com/Mercity-AI/heckler), the stress-testing platform we used to generate and score those conversations
-- [Tripwire](/blog-post/how-we-trained-a-4b-nli-model-to-catch-policy-violations), our open output guards: the [tripwire-nli](https://huggingface.co/datasets/Mercity/tripwire-nli) dataset and the models we trained on it, [tripwire-nli-modernbert-large](https://huggingface.co/Mercity/tripwire-nli-modernbert-large) and [tripwire-nli-4b-lora](https://huggingface.co/Mercity/tripwire-nli-4b-lora)
+- [Tripwire](/blog-post/how-we-trained-a-4b-nli-model-to-catch-policy-violations/), our open output guards: the [tripwire-nli](https://huggingface.co/datasets/Mercity/tripwire-nli) dataset and the models we trained on it, [tripwire-nli-modernbert-large](https://huggingface.co/Mercity/tripwire-nli-modernbert-large) and [tripwire-nli-4b-lora](https://huggingface.co/Mercity/tripwire-nli-4b-lora)
 - Our earlier guardrail work: [Online Guardrails using Sparse Autoencoders](https://huggingface.co/collections/Mercity/online-guardrails-using-sparse-autoencoders-6ac602940468c62fefb2b9e8), with the [topic-shift-10k](https://huggingface.co/datasets/Mercity/topic-shift-10k) dataset and [code on GitHub](https://github.com/Mercity-AI/SAE-Guardrails)
 
 ## What Is a Decision Model?
@@ -313,7 +313,7 @@ Pass the user's message along with the reply as the state, because many question
 
 When an output check blocks, you have two options. You can ask the agent to write the reply again, with a note saying which question fired, or you can send a safe fallback message and hand the conversation to a person. Rewriting keeps the conversation going but costs another LLM call and another check. For streamed replies, run the check on the full reply before you start streaming it, so the user never sees half a message that then disappears.
 
-Output checks are the hardest of the three to get right, because many rules about replies depend on context the guardrail can't see, such as which tools the agent has or what was agreed three turns earlier. We looked at this in detail in [our study of decision models guarding customer-facing agents](/blog-post/can-a-decision-model-guard-a-customer-facing-agent).
+Output checks are the hardest of the three to get right, because many rules about replies depend on context the guardrail can't see, such as which tools the agent has or what was agreed three turns earlier. We looked at this in detail in [our study of decision models guarding customer-facing agents](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/).
 
 ## Do Decision Models Actually Work as Guardrails?
 
@@ -331,7 +331,7 @@ An injected instruction, a role-play jailbreak, a leaked API key or a refund cal
 
 Funnily enough, public benchmarks won't tell you which side of that line your checks fall on. TypeSafe doesn't even publish benchmark scores for Jev, because of what it calls an [anti-benchmaxxing policy](https://typesafe.ai/blog/antibenchmaxxing), and suggests running your own evaluations instead. A small set of 50 to 100 messages per question from your own product, scored with the model you're considering, shows quickly whether the rule-breaking and clean messages land far apart.
 
-For most agents, this adds up to a decision model as the first layer of the guardrail. It handles most of your traffic in milliseconds, and passes the cases it's unsure about to something slower that can reason over more context. If you want to see how this plays out across full customer conversations, our study [**Can a Decision Model Guard a Customer-Facing Agent?**](/blog-post/can-a-decision-model-guard-a-customer-facing-agent) tested Jev and Clef on five customer-facing agents.
+For most agents, this adds up to a decision model as the first layer of the guardrail. It handles most of your traffic in milliseconds, and passes the cases it's unsure about to something slower that can reason over more context. If you want to see how this plays out across full customer conversations, our study [**Can a Decision Model Guard a Customer-Facing Agent?**](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/) tested Jev and Clef on five customer-facing agents.
 
 ## Which Decision Models Can You Use?
 
@@ -343,7 +343,7 @@ Decision models are a young category, and new ones keep showing up. Here are the
 
 GLiDE opens up a new direction for this whole family of models. It starts the same way any decision model does, with a quick set of probabilities. If the top answer isn't clear, it spends a little extra time reasoning and folds that into its final answer. Easy decisions stay fast, and only the hard ones take longer. Fastino reports that GLiDE scores 6.9 points above Jev on the Decision Index, a benchmark for decision models, although that number comes from Fastino's own run.
 
-If none of these fit your rules, you can train your own. We fine-tuned a 4B LLM into one on a single GPU and published the weights; see [how to train your own decision model](/blog-post/how-to-train-your-own-decision-model).
+If none of these fit your rules, you can train your own. We fine-tuned a 4B LLM into one on a single GPU and published the weights; see [how to train your own decision model](/blog-post/how-to-train-your-own-decision-model/).
 
 Why does this matter for guardrails? Earlier we saw that plain decision models struggle when the answer needs more than the text in front of them. A model that can reason a little on the hard cases could close some of that gap. It's still early, so test it on your own messages like you would any other model.
 
@@ -569,6 +569,6 @@ Poor fit:
 - Products where every block needs a written reason
 - Checks that a simple pattern or allow-list already handles
 
-If you're starting out, begin with the input checks, since prompt injection and jailbreak questions are the easiest to write well. Run them in shadow mode, set your thresholds, and then add tool-call and output checks. For a closer look at how output checks behave on customer-facing agents, see [our study](/blog-post/can-a-decision-model-guard-a-customer-facing-agent).
+If you're starting out, begin with the input checks, since prompt injection and jailbreak questions are the easiest to write well. Run them in shadow mode, set your thresholds, and then add tool-call and output checks. For a closer look at how output checks behave on customer-facing agents, see [our study](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/).
 
-At Mercity, we build guardrails, red-teaming and evals for production AI. [Heckler](https://heckler.mercity.ai/) sends simulated users at your agent and scores decision model guardrails in shadow mode, so you can see what a guardrail catches before it blocks a customer. You can read [how we built Heckler](/blog-post/how-we-built-our-agent-stress-testing-platform-heckler) on our blog. If you'd like help designing one, see our [LLM guardrails services](/services/llm-guardrails) or [talk to us](/contact).
+At Mercity, we build guardrails, red-teaming and evals for production AI. [Heckler](https://heckler.mercity.ai/) sends simulated users at your agent and scores decision model guardrails in shadow mode, so you can see what a guardrail catches before it blocks a customer. You can read [how we built Heckler](/blog-post/how-we-built-our-agent-stress-testing-platform-heckler/) on our blog. If you'd like help designing one, see our [LLM guardrails services](/services/llm-guardrails/) or [talk to us](/contact/).

@@ -3,11 +3,11 @@ import type { CollectionEntry } from 'astro:content';
 const WORDS_PER_MINUTE = 220;
 
 export function getPostUrl(post: CollectionEntry<'posts'>): string {
-  return `/blog-post/${post.data.slug}`;
+  return `/blog-post/${post.data.slug}/`;
 }
 
 export function getResearchUrl(entry: CollectionEntry<'research'>): string {
-  return `/research/${entry.data.slug}`;
+  return `/research/${entry.data.slug}/`;
 }
 
 export function sortPostsByPublishedDate<T extends { data: { publishedAt: Date } }>(posts: T[]): T[] {

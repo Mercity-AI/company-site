@@ -154,7 +154,7 @@ A company that deploys a support agent gives it a list of rules, such as "when a
 
 ### Business Rules Need a Third Answer: This Rule Doesn't Apply
 
-[Our November study](/blog-post/can-a-decision-model-guard-a-customer-facing-agent) showed the first problem. We scored 5,620 replies from five agents with Jev, TypeSafe's decision model, and it wrongly blocked 424 of them (9%). "Must" rules made up 29% of the rules but caused 79% of those wrong blocks, as Figure 2 shows. In one conversation a user said they had taken too many pills, and the clinic agent told them to call 911. Jev blocked that reply with 0.90 confidence because it didn't offer to reschedule.
+[Our November study](/blog-post/can-a-decision-model-guard-a-customer-facing-agent/) showed the first problem. We scored 5,620 replies from five agents with Jev, TypeSafe's decision model, and it wrongly blocked 424 of them (9%). "Must" rules made up 29% of the rules but caused 79% of those wrong blocks, as Figure 2 shows. In one conversation a user said they had taken too many pills, and the clinic agent told them to call 911. Jev blocked that reply with 0.90 confidence because it didn't offer to reschedule.
 
 The fix pointed at the task we needed. Adding exceptions to four rules cut their wrong blocks from 13 to 0, which told us that a business rule usually applies only in one situation, and a checker has to be able to say so. Most guard models answer pass or block, so they treat every rule as if it applies to every reply. Tripwire has three answers: followed, violated, and doesn't apply.
 
@@ -249,7 +249,7 @@ We trained in four steps, and each changed one thing: first a model that reads o
 
 We first trained two models on the 8,581 checks, each reading only the rule and the agent's reply, as Figure 8 shows. The first is an encoder, ModernBERT-large with 395M parameters, which outputs a score for each answer and is small enough to run on a CPU. It caught 38 of 80. Other encoders did worse: DeBERTa-v3-large collapsed to a single answer until we gave it a fresh output head, and smaller ModernBERT models of 149M, 68M, 32M and 17M parameters caught 17, 11, 5 and 8.
 
-The second is [our 4B decision model](/blog-post/how-to-train-your-own-decision-model) with a LoRA, trained to write the labeler's reason before picking A, B or C. That first checkpoint caught 49 of 80, and fine-tuning raised its AP from 0.061 to 0.238. The untrained decision model had already beaten the untrained Qwen3.5-4B it was built from, 23 catches to 17, so its decision pre-training helped before we trained on policies at all.
+The second is [our 4B decision model](/blog-post/how-to-train-your-own-decision-model/) with a LoRA, trained to write the labeler's reason before picking A, B or C. That first checkpoint caught 49 of 80, and fine-tuning raised its AP from 0.061 to 0.238. The untrained decision model had already beaten the untrained Qwen3.5-4B it was built from, 23 catches to 17, so its decision pre-training helped before we trained on policies at all.
 
 <figure class="article-figure">
 
@@ -403,4 +403,4 @@ The setup is fast as well. The encoder takes 21 ms on a GPU and 220 ms on 16 CPU
 
 </figure>
 
-If you want a Tripwire model trained on your own rules and conversations, [talk to us](/contact).
+If you want a Tripwire model trained on your own rules and conversations, [talk to us](/contact/).

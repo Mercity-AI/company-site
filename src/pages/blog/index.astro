@@ -22,7 +22,7 @@ const count = posts.length ? `${posts.length} posts · ${years}` : undefined;
 const description =
   "Guides and explainers from Mercity's client work: how a thing works, how to build it, and what broke when we did.";
 const schema = collectionNodes({
-  path: '/blog',
+  path: '/blog/',
   name: 'Blog',
   description,
   items: posts.map((p) => ({ url: getPostUrl(p), name: p.data.title })),
@@ -36,7 +36,7 @@ const schema = collectionNodes({
 <V2Layout
   title="Blog"
   description={description}
-  path="/blog"
+  path="/blog/"
   schema={schema}
 >
   <ListHead

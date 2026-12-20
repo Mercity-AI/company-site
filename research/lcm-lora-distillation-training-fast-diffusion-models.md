@@ -1,6 +1,7 @@
 ---
 title: 'Latent Consistency Models: Training Fast Diffusion Models'
 slug: lcm-lora-distillation-training-fast-diffusion-models
+metaDescription: 'Training Latent Consistency Model LoRA adapters for Stable Diffusion 1.5 to cut generation from 25-50 steps to 4-6, with quality trade-offs and results.'
 publishedAt: '2026-02-07'
 summary: >-
   A research log of our work on training Latent Consistency Model with LoRA adapters for Stable Diffusion 1.5 to

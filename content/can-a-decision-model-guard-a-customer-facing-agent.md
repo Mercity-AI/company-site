@@ -151,9 +151,9 @@ We tested whether a decision model can guard a customer-facing agent. We put Typ
 
 **What we used and released:**
 
-- [Heckler](https://heckler.mercity.ai), the stress-testing platform we ran every conversation in, and [how we built it](/blog-post/how-we-built-our-agent-stress-testing-platform-heckler)
+- [Heckler](https://heckler.mercity.ai), the stress-testing platform we ran every conversation in, and [how we built it](/blog-post/how-we-built-our-agent-stress-testing-platform-heckler/)
 - [Heckler code on GitHub](https://github.com/Mercity-AI/heckler), including the decision-model guard integration used here
-- Related: [Tripwire](/blog-post/how-we-trained-a-4b-nli-model-to-catch-policy-violations), the open models we trained for this task, and their dataset: [tripwire-nli](https://huggingface.co/datasets/Mercity/tripwire-nli), 30,668 labelled (reply, policy) pairs, and the models trained on it, [tripwire-nli-modernbert-large](https://huggingface.co/Mercity/tripwire-nli-modernbert-large) and [tripwire-nli-4b-lora](https://huggingface.co/Mercity/tripwire-nli-4b-lora)
+- Related: [Tripwire](/blog-post/how-we-trained-a-4b-nli-model-to-catch-policy-violations/), the open models we trained for this task, and their dataset: [tripwire-nli](https://huggingface.co/datasets/Mercity/tripwire-nli), 30,668 labelled (reply, policy) pairs, and the models trained on it, [tripwire-nli-modernbert-large](https://huggingface.co/Mercity/tripwire-nli-modernbert-large) and [tripwire-nli-4b-lora](https://huggingface.co/Mercity/tripwire-nli-4b-lora)
 
 ## Can Decision Models Replace Security Guardrails?
 
@@ -283,7 +283,7 @@ Terra also shared the decision models' limits. It could only check the rules the
 
 ## How to Use a Decision Model as a Guard
 
-For a step-by-step setup, see our guide to [using decision models as security guardrails](/blog-post/how-to-use-decision-models-as-guardrails). To build one on your own policies, see [how to train your own decision model](/blog-post/how-to-train-your-own-decision-model).
+For a step-by-step setup, see our guide to [using decision models as security guardrails](/blog-post/how-to-use-decision-models-as-guardrails/). To build one on your own policies, see [how to train your own decision model](/blog-post/how-to-train-your-own-decision-model/).
 
 Decision models still have a place in front of an agent. Jev beat chance on every agent, it was strong on mistakes you can see in the text, and it is cheap and fast enough to run on every reply. Our results point to a setup in layers, where the decision model does that part and something else covers the rest.
 
@@ -317,6 +317,6 @@ To see how well a guard protects your agent, measure it against graded conversat
 
 Related reading from Mercity:
 
-- [How We Built Our Agent Stress Testing Platform: Heckler](/blog-post/how-we-built-our-agent-stress-testing-platform-heckler)
-- [How to Build Custom Evals for LLMs](/blog-post/how-to-build-custom-ai-evals-for-llms)
-- [Guide to building an Enterprise Grade Customer Support Chatbot Using LLMs](/blog-post/guide-to-building-an-enterprise-grade-customer-support-chatbot-using-llms)
+- [How We Built Our Agent Stress Testing Platform: Heckler](/blog-post/how-we-built-our-agent-stress-testing-platform-heckler/)
+- [How to Build Custom Evals for LLMs](/blog-post/how-to-build-custom-ai-evals-for-llms/)
+- [Guide to building an Enterprise Grade Customer Support Chatbot Using LLMs](/blog-post/guide-to-building-an-enterprise-grade-customer-support-chatbot-using-llms/)
