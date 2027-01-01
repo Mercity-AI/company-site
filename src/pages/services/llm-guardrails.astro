@@ -17,7 +17,7 @@
  *
  * Figures: every number is from our own research. The red-team figures
  * (96.7% vs 23.3%, the per-category rates, 10.4% → 91.7%, 358,400
- * parameters) are from the soft-prompt DPO log on Notion (SOFT_PROMPT_URL);
+ * parameters) are from the soft-prompt DPO research log (SOFT_PROMPT_URL);
  * 99.0% and 115 prompts per topic from the SAE guardrails research log;
  * "6 to 14 weeks" is Pranav's engagement figure from the home page. The
  * hero check card, the control-layer packets and the build-vs-in-house lanes
@@ -27,7 +27,7 @@ import V2Layout from '@/layouts/V2Layout.astro';
 import { serviceNodes } from '@/utils/schema';
 import PaperCard from '@/components/v2/PaperCard.astro';
 
-const SOFT_PROMPT_URL = 'https://mercity.notion.site/Weight-Free-Policy-Compliance-via-Soft-Prompt-DPO-391bc705ab7380588fa5e708d907bc9b';
+const SOFT_PROMPT_URL = '/research/training-a-hospital-policy-into-175-vectors/';
 const SAE_URL = '/research/building-llm-guardrails-with-saes/';
 const EVALS_URL = '/blog-post/how-to-build-custom-ai-evals-for-llms/';
 
@@ -139,13 +139,13 @@ const pct = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 const facts = [
   { fig: '10.4% → 91.7%', line: 'held-out compliance' },
   { fig: '0.012%', line: 'of the model trained' },
-  { fig: '6 min', line: 'to train, one GPU' },
+  { fig: '4.5 min', line: 'to train, one GPU' },
 ];
 
 const research = [
   {
     href: SOFT_PROMPT_URL,
-    ext: true,
+    ext: false,
     kind: 'Research log',
     title: 'Policy compliance without touching the weights',
     line: 'A 175-token prefix trained with DPO holds a hospital policy under live attack.',
@@ -581,9 +581,9 @@ const schema = serviceNodes({
         }
         <div class="facts-go">
           <canvas class="facts-go-bg" data-backdrop="grPale" data-seed="3329" data-dpr="0.5" aria-hidden="true"></canvas>
-          <a href={SOFT_PROMPT_URL} target="_blank" rel="noopener noreferrer">
+          <a href={SOFT_PROMPT_URL}>
             Read our full research on this
-            <b>Research log <span aria-hidden="true">↗</span></b>
+            <b>Research log <span aria-hidden="true">→</span></b>
           </a>
         </div>
       </dl>
